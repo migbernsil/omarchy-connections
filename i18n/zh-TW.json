@@ -101,6 +101,8 @@
   "msg.network_not_found": "找不到網路。請重新搜尋後再試一次。",
   "msg.wep_unsupported": "不支援 WEP（不安全）",
   "msg.needs_password": "此網路需要密碼",
+  "msg.needs_server_check": "請輸入伺服器網域，並使用系統憑證或網路的 CA 憑證。若不驗證伺服器，偽造的基地台可能會取得你的密碼。",
+  "msg.needs_server_check_saved": "這個已儲存的網路不會驗證伺服器。請先在編輯器中設定它的網域與憑證。",
   "msg.bad_password": "密碼錯誤",
   "msg.timeout": "網路沒有回應（逾時）",
   "msg.wifi_unavailable": "Wi-Fi 已關閉或無法使用",
@@ -569,7 +571,7 @@
   "wifi.desc.anonymous": "在加密部分之前以明文傳送，取代使用者名稱。部分網路會要求填寫（例如 \"anonymous@university.edu\"）。",
   "wifi.desc.systemca": "只接受持有系統信任之授權單位憑證的伺服器。只有在網路使用自己的 CA，且你在下方選擇了其檔案時才關閉。",
   "wifi.desc.ca": "網路自己的憑證授權單位（如果 IT 部門有提供）。",
-  "wifi.desc.domain": "只接受憑證屬於此網域的伺服器。建議設定：若沒有，持有任何有效憑證的偽造基地台就可能取得你的密碼。",
+  "wifi.desc.domain": "只接受憑證屬於此網域的伺服器。PEAP 與 TTLS 必填：若沒有，持有任何有效憑證的偽造基地台就可能取得你的密碼。",
   "wifi.desc.hidden": "此網路不廣播名稱。開啟後，電腦會依名稱尋找它。",
   "wifi.secretSaved": "已儲存 — 輸入即可變更",
   "wifi.secretNone": "未設定",
@@ -580,7 +582,5 @@
   "wifi.hiddenHint": "請準確輸入網路名稱。",
   "wifi.ssid": "網路名稱 (SSID)",
   "wifi.systemCaShort": "以系統憑證驗證伺服器",
-  "wifi.domainOptional": "伺服器網域（選用，建議）",
-  "wifi.noValidation": "若不驗證伺服器，偽造的基地台可能會取得你的密碼。",
   "msg.wifi_password_length": "密碼必須為 8 到 63 個字元"
 }

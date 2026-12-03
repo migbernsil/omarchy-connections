@@ -101,6 +101,8 @@
   "msg.network_not_found": "Rete non trovata. Cerca di nuovo e riprova.",
   "msg.wep_unsupported": "WEP non è supportato (non è sicuro)",
   "msg.needs_password": "Questa rete richiede una password",
+  "msg.needs_server_check": "Inserisci il dominio del server e usa i certificati di sistema o il certificato CA della rete. Senza verificare il server, un falso access point potrebbe ottenere la tua password.",
+  "msg.needs_server_check_saved": "Questa rete salvata non verifica il server. Imposta prima il suo dominio e il certificato nell'editor.",
   "msg.bad_password": "Password errata",
   "msg.timeout": "La rete non ha risposto (timeout)",
   "msg.wifi_unavailable": "Wi-Fi spento o non disponibile",
@@ -571,7 +573,7 @@
   "wifi.desc.anonymous": "Inviata in chiaro prima della parte cifrata, al posto del nome utente. Alcune reti ne richiedono una (es. \"anonymous@university.edu\").",
   "wifi.desc.systemca": "Accetta il server solo con un certificato di un'autorità considerata attendibile dal sistema. Disattivalo solo se la rete usa una propria CA e ne scegli il file qui sotto.",
   "wifi.desc.ca": "L'autorità di certificazione propria della rete, se il tuo reparto IT te ne ha fornita una.",
-  "wifi.desc.domain": "Accetta solo un server il cui certificato sia per questo dominio. Consigliato: senza, un falso access point con un qualsiasi certificato valido potrebbe ottenere la tua password.",
+  "wifi.desc.domain": "Accetta solo un server il cui certificato sia per questo dominio. Obbligatorio per PEAP e TTLS: senza, un falso access point con un qualsiasi certificato valido potrebbe ottenere la tua password.",
   "wifi.desc.hidden": "La rete non annuncia il suo nome. Con questa opzione attiva, il computer la cerca per nome.",
   "wifi.secretSaved": "Salvata — digita per cambiarla",
   "wifi.secretNone": "Non impostata",
@@ -582,7 +584,5 @@
   "wifi.hiddenHint": "Digita il nome della rete esattamente com'è.",
   "wifi.ssid": "Nome della rete (SSID)",
   "wifi.systemCaShort": "Verifica il server con i certificati di sistema",
-  "wifi.domainOptional": "Dominio del server (facoltativo, consigliato)",
-  "wifi.noValidation": "Senza verificare il server, un falso access point potrebbe ottenere la tua password.",
   "msg.wifi_password_length": "La password deve avere da 8 a 63 caratteri"
 }

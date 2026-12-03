@@ -101,6 +101,8 @@
   "msg.network_not_found": "Mtandao haukupatikana. Tafuta tena kisha ujaribu tena.",
   "msg.wep_unsupported": "WEP haitumiki (si salama)",
   "msg.needs_password": "Mtandao huu unahitaji nenosiri",
+  "msg.needs_server_check": "Weka kikoa cha seva, na tumia vyeti vya mfumo au cheti cha CA cha mtandao. Bila kukagua seva, kituo bandia cha ufikiaji kinaweza kupata nenosiri lako.",
+  "msg.needs_server_check_saved": "Mtandao huu uliohifadhiwa haukagui seva. Kwanza weka kikoa na cheti chake kwenye kihariri.",
   "msg.bad_password": "Nenosiri si sahihi",
   "msg.timeout": "Mtandao haukujibu (muda umeisha)",
   "msg.wifi_unavailable": "Wi-Fi imezimwa au haipatikani",
@@ -570,7 +572,7 @@
   "wifi.desc.anonymous": "Hutumwa bila usimbaji kabla ya sehemu iliyosimbwa, badala ya jina la mtumiaji. Baadhi ya mitandao huuhitaji (k.m. \"anonymous@university.edu\").",
   "wifi.desc.systemca": "Kubali seva tu ikiwa na cheti kutoka mamlaka ambayo mfumo unaiamini. Izime tu ikiwa mtandao unatumia CA yake na unachagua faili yake hapa chini.",
   "wifi.desc.ca": "Mamlaka ya vyeti ya mtandao wenyewe, ikiwa idara yako ya TEHAMA ilikupa.",
-  "wifi.desc.domain": "Kubali tu seva ambayo cheti chake ni cha kikoa hiki. Inapendekezwa: bila hili, kituo bandia cha ufikiaji chenye cheti chochote halali kinaweza kupata nenosiri lako.",
+  "wifi.desc.domain": "Kubali tu seva ambayo cheti chake ni cha kikoa hiki. Inahitajika kwa PEAP na TTLS: bila hili, kituo bandia cha ufikiaji chenye cheti chochote halali kinaweza kupata nenosiri lako.",
   "wifi.desc.hidden": "Mtandao hautangazi jina lake. Hili likiwashwa, kompyuta huutafuta kwa jina.",
   "wifi.secretSaved": "Limehifadhiwa — andika ili kubadilisha",
   "wifi.secretNone": "Halijawekwa",
@@ -581,7 +583,5 @@
   "wifi.hiddenHint": "Andika jina la mtandao jinsi lilivyo hasa.",
   "wifi.ssid": "Jina la mtandao (SSID)",
   "wifi.systemCaShort": "Kagua seva kwa vyeti vya mfumo",
-  "wifi.domainOptional": "Kikoa cha seva (si lazima, inapendekezwa)",
-  "wifi.noValidation": "Bila kukagua seva, kituo bandia cha ufikiaji kinaweza kupata nenosiri lako.",
   "msg.wifi_password_length": "Nenosiri lazima liwe na herufi 8 hadi 63"
 }

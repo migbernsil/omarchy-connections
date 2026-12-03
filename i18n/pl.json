@@ -101,6 +101,8 @@
   "msg.network_not_found": "Nie znaleziono sieci. Wyszukaj ponownie i spróbuj jeszcze raz.",
   "msg.wep_unsupported": "WEP nie jest obsługiwany (jest niebezpieczny)",
   "msg.needs_password": "Ta sieć wymaga hasła",
+  "msg.needs_server_check": "Wpisz domenę serwera i użyj certyfikatów systemu lub certyfikatu CA sieci. Bez sprawdzania serwera fałszywy punkt dostępu może przechwycić Twoje hasło.",
+  "msg.needs_server_check_saved": "Ta zapisana sieć nie sprawdza serwera. Najpierw ustaw jej domenę i certyfikat w edytorze.",
   "msg.bad_password": "Błędne hasło",
   "msg.timeout": "Sieć nie odpowiedziała (przekroczono czas)",
   "msg.wifi_unavailable": "Wi-Fi jest wyłączone lub niedostępne",
@@ -572,7 +574,7 @@
   "wifi.desc.anonymous": "Wysyłana jawnie przed częścią szyfrowaną, zamiast nazwy użytkownika. Niektóre sieci jej wymagają (np. \"anonymous@university.edu\").",
   "wifi.desc.systemca": "Akceptuj serwer tylko z certyfikatem od urzędu zaufanego przez system. Wyłącz tylko, jeśli sieć używa własnego CA i wybierzesz jego plik poniżej.",
   "wifi.desc.ca": "Własny urząd certyfikacji sieci, jeśli dział IT Ci go przekazał.",
-  "wifi.desc.domain": "Akceptuj tylko serwer, którego certyfikat jest dla tej domeny. Zalecane: bez tego fałszywy punkt dostępu z dowolnym ważnym certyfikatem może przechwycić Twoje hasło.",
+  "wifi.desc.domain": "Akceptuj tylko serwer, którego certyfikat jest dla tej domeny. Wymagane dla PEAP i TTLS: bez tego fałszywy punkt dostępu z dowolnym ważnym certyfikatem może przechwycić Twoje hasło.",
   "wifi.desc.hidden": "Sieć nie rozgłasza swojej nazwy. Gdy to jest włączone, komputer szuka jej po nazwie.",
   "wifi.secretSaved": "Zapisane — wpisz, aby zmienić",
   "wifi.secretNone": "Nie ustawiono",
@@ -583,7 +585,5 @@
   "wifi.hiddenHint": "Wpisz nazwę sieci dokładnie tak, jak brzmi.",
   "wifi.ssid": "Nazwa sieci (SSID)",
   "wifi.systemCaShort": "Sprawdzaj serwer certyfikatami systemu",
-  "wifi.domainOptional": "Domena serwera (opcjonalna, zalecana)",
-  "wifi.noValidation": "Bez sprawdzania serwera fałszywy punkt dostępu może przechwycić Twoje hasło.",
   "msg.wifi_password_length": "Hasło musi mieć od 8 do 63 znaków"
 }

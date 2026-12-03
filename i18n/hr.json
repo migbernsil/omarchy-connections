@@ -101,6 +101,8 @@
   "msg.network_not_found": "Mreža nije pronađena. Pretražite ponovno i pokušajte opet.",
   "msg.wep_unsupported": "WEP nije podržan (nesiguran je)",
   "msg.needs_password": "Ova mreža zahtijeva lozinku",
+  "msg.needs_server_check": "Unesite domenu poslužitelja i koristite certifikate sustava ili CA certifikat mreže. Bez provjere poslužitelja lažna pristupna točka mogla bi doznati vašu lozinku.",
+  "msg.needs_server_check_saved": "Ova spremljena mreža ne provjerava poslužitelj. Najprije u uređivaču postavite njezinu domenu i certifikat.",
   "msg.bad_password": "Pogrešna lozinka",
   "msg.timeout": "Mreža nije odgovorila (isteklo vrijeme)",
   "msg.wifi_unavailable": "Wi-Fi je isključen ili nedostupan",
@@ -571,7 +573,7 @@
   "wifi.desc.anonymous": "Šalje se nešifrirano prije šifriranog dijela, umjesto korisničkog imena. Neke ga mreže traže (npr. \"anonymous@university.edu\").",
   "wifi.desc.systemca": "Prihvati poslužitelj samo s certifikatom tijela kojem sustav vjeruje. Isključite samo ako mreža koristi vlastiti CA i ispod odaberete njegovu datoteku.",
   "wifi.desc.ca": "Vlastito certifikacijsko tijelo mreže, ako vam ga je dao IT odjel.",
-  "wifi.desc.domain": "Prihvati samo poslužitelj čiji je certifikat za ovu domenu. Preporučeno: bez toga lažna pristupna točka s bilo kojim valjanim certifikatom mogla bi doznati vašu lozinku.",
+  "wifi.desc.domain": "Prihvati samo poslužitelj čiji je certifikat za ovu domenu. Obavezno za PEAP i TTLS: bez toga lažna pristupna točka s bilo kojim valjanim certifikatom mogla bi doznati vašu lozinku.",
   "wifi.desc.hidden": "Mreža ne objavljuje svoj naziv. Kad je ovo uključeno, računalo je traži po nazivu.",
   "wifi.secretSaved": "Spremljeno — upišite za promjenu",
   "wifi.secretNone": "Nije postavljeno",
@@ -582,7 +584,5 @@
   "wifi.hiddenHint": "Upišite naziv mreže točno kakav jest.",
   "wifi.ssid": "Naziv mreže (SSID)",
   "wifi.systemCaShort": "Provjeri poslužitelj certifikatima sustava",
-  "wifi.domainOptional": "Domena poslužitelja (neobavezno, preporučeno)",
-  "wifi.noValidation": "Bez provjere poslužitelja lažna pristupna točka mogla bi doznati vašu lozinku.",
   "msg.wifi_password_length": "Lozinka mora imati od 8 do 63 znaka"
 }

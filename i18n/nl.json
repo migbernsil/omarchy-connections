@@ -101,6 +101,8 @@
   "msg.network_not_found": "Netwerk niet gevonden. Zoek opnieuw en probeer het nog eens.",
   "msg.wep_unsupported": "WEP wordt niet ondersteund (onveilig)",
   "msg.needs_password": "Dit netwerk vereist een wachtwoord",
+  "msg.needs_server_check": "Vul het serverdomein in en gebruik de systeemcertificaten of het CA-certificaat van het netwerk. Zonder de server te controleren kan een nep-toegangspunt je wachtwoord krijgen.",
+  "msg.needs_server_check_saved": "Dit opgeslagen netwerk controleert de server niet. Stel eerst het domein en het certificaat in de editor in.",
   "msg.bad_password": "Verkeerd wachtwoord",
   "msg.timeout": "Het netwerk reageerde niet (time-out)",
   "msg.wifi_unavailable": "Wi-Fi staat uit of is niet beschikbaar",
@@ -570,7 +572,7 @@
   "wifi.desc.anonymous": "Wordt onversleuteld verzonden vóór het versleutelde deel, in plaats van de gebruikersnaam. Sommige netwerken vragen erom (bv. \"anonymous@university.edu\").",
   "wifi.desc.systemca": "Accepteer de server alleen met een certificaat van een autoriteit die het systeem vertrouwt. Zet dit alleen uit als het netwerk een eigen CA gebruikt en je het bestand daarvan hieronder kiest.",
   "wifi.desc.ca": "De eigen certificaatautoriteit van het netwerk, als je IT-afdeling je er een heeft gegeven.",
-  "wifi.desc.domain": "Accepteer alleen een server waarvan het certificaat voor dit domein is. Aanbevolen: zonder dit kan een nep-toegangspunt met een willekeurig geldig certificaat je wachtwoord krijgen.",
+  "wifi.desc.domain": "Accepteer alleen een server waarvan het certificaat voor dit domein is. Verplicht voor PEAP en TTLS: zonder dit kan een nep-toegangspunt met een willekeurig geldig certificaat je wachtwoord krijgen.",
   "wifi.desc.hidden": "Het netwerk zendt zijn naam niet uit. Met deze optie aan zoekt de computer het op naam.",
   "wifi.secretSaved": "Opgeslagen — typ om te wijzigen",
   "wifi.secretNone": "Niet ingesteld",
@@ -581,7 +583,5 @@
   "wifi.hiddenHint": "Typ de netwerknaam precies zoals hij is.",
   "wifi.ssid": "Netwerknaam (SSID)",
   "wifi.systemCaShort": "Server controleren met systeemcertificaten",
-  "wifi.domainOptional": "Serverdomein (optioneel, aanbevolen)",
-  "wifi.noValidation": "Zonder de server te controleren kan een nep-toegangspunt je wachtwoord krijgen.",
   "msg.wifi_password_length": "Het wachtwoord moet 8 tot 63 tekens hebben"
 }

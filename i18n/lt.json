@@ -101,6 +101,8 @@
   "msg.network_not_found": "Tinklas nerastas. Ieškokite iš naujo ir bandykite dar kartą.",
   "msg.wep_unsupported": "WEP nepalaikomas (jis nesaugus)",
   "msg.needs_password": "Šiam tinklui reikia slaptažodžio",
+  "msg.needs_server_check": "Įveskite serverio domeną ir naudokite sistemos sertifikatus arba tinklo CA sertifikatą. Netikrinant serverio, netikras prieigos taškas galėtų gauti jūsų slaptažodį.",
+  "msg.needs_server_check_saved": "Šis išsaugotas tinklas netikrina serverio. Pirmiausia redaktoriuje nustatykite jo domeną ir sertifikatą.",
   "msg.bad_password": "Neteisingas slaptažodis",
   "msg.timeout": "Tinklas neatsakė (baigėsi laikas)",
   "msg.wifi_unavailable": "Wi-Fi išjungtas arba nepasiekiamas",
@@ -571,7 +573,7 @@
   "wifi.desc.anonymous": "Siunčiama nešifruota prieš šifruotą dalį, vietoj naudotojo vardo. Kai kurie tinklai jos reikalauja (pvz., \"anonymous@university.edu\").",
   "wifi.desc.systemca": "Priimti serverį tik su sistemos patikimos įstaigos sertifikatu. Išjunkite tik jei tinklas naudoja savo CA ir žemiau pasirenkate jo failą.",
   "wifi.desc.ca": "Paties tinklo sertifikavimo įstaiga, jei ją jums davė IT skyrius.",
-  "wifi.desc.domain": "Priimti tik serverį, kurio sertifikatas skirtas šiam domenui. Rekomenduojama: be to netikras prieigos taškas su bet kokiu galiojančiu sertifikatu galėtų gauti jūsų slaptažodį.",
+  "wifi.desc.domain": "Priimti tik serverį, kurio sertifikatas skirtas šiam domenui. Privaloma PEAP ir TTLS: be to netikras prieigos taškas su bet kokiu galiojančiu sertifikatu galėtų gauti jūsų slaptažodį.",
   "wifi.desc.hidden": "Tinklas neskelbia savo pavadinimo. Tai įjungus, kompiuteris ieško jo pagal pavadinimą.",
   "wifi.secretSaved": "Išsaugota — rašykite, kad pakeistumėte",
   "wifi.secretNone": "Nenustatyta",
@@ -582,7 +584,5 @@
   "wifi.hiddenHint": "Įveskite tinklo pavadinimą tiksliai taip, kaip jis yra.",
   "wifi.ssid": "Tinklo pavadinimas (SSID)",
   "wifi.systemCaShort": "Tikrinti serverį sistemos sertifikatais",
-  "wifi.domainOptional": "Serverio domenas (nebūtina, rekomenduojama)",
-  "wifi.noValidation": "Netikrinant serverio, netikras prieigos taškas galėtų gauti jūsų slaptažodį.",
   "msg.wifi_password_length": "Slaptažodis turi būti nuo 8 iki 63 simbolių"
 }

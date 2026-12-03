@@ -101,6 +101,8 @@
   "msg.network_not_found": "A hálózat nem található. Keress újra, és próbáld újra.",
   "msg.wep_unsupported": "A WEP nem támogatott (nem biztonságos)",
   "msg.needs_password": "Ehhez a hálózathoz jelszó kell",
+  "msg.needs_server_check": "Add meg a kiszolgáló tartományát, és használd a rendszertanúsítványokat vagy a hálózat CA-tanúsítványát. A kiszolgáló ellenőrzése nélkül egy hamis hozzáférési pont megszerezheti a jelszavadat.",
+  "msg.needs_server_check_saved": "Ez a mentett hálózat nem ellenőrzi a kiszolgálót. Előbb állítsd be a tartományát és tanúsítványát a szerkesztőben.",
   "msg.bad_password": "Hibás jelszó",
   "msg.timeout": "A hálózat nem válaszolt (időtúllépés)",
   "msg.wifi_unavailable": "A Wi-Fi ki van kapcsolva vagy nem érhető el",
@@ -570,7 +572,7 @@
   "wifi.desc.anonymous": "Titkosítatlanul küldi a titkosított rész előtt, a felhasználónév helyett. Egyes hálózatok kérik (pl. \"anonymous@university.edu\").",
   "wifi.desc.systemca": "Csak a rendszer által megbízhatónak tartott hitelesítésszolgáltató tanúsítványával fogadja el a kiszolgálót. Csak akkor kapcsold ki, ha a hálózat saját CA-t használ, és lent kiválasztod a fájlját.",
   "wifi.desc.ca": "A hálózat saját hitelesítésszolgáltatója, ha az informatikai részleg adott ilyet.",
-  "wifi.desc.domain": "Csak olyan kiszolgálót fogad el, amelynek tanúsítványa erre a tartományra szól. Ajánlott: nélküle egy hamis hozzáférési pont bármilyen érvényes tanúsítvánnyal megszerezheti a jelszavadat.",
+  "wifi.desc.domain": "Csak olyan kiszolgálót fogad el, amelynek tanúsítványa erre a tartományra szól. Kötelező PEAP és TTLS esetén: nélküle egy hamis hozzáférési pont bármilyen érvényes tanúsítvánnyal megszerezheti a jelszavadat.",
   "wifi.desc.hidden": "A hálózat nem sugározza a nevét. Ha ez be van kapcsolva, a gép név szerint keresi.",
   "wifi.secretSaved": "Mentve — írj be újat a módosításhoz",
   "wifi.secretNone": "Nincs megadva",
@@ -581,7 +583,5 @@
   "wifi.hiddenHint": "Írd be a hálózat nevét pontosan.",
   "wifi.ssid": "Hálózatnév (SSID)",
   "wifi.systemCaShort": "Kiszolgáló ellenőrzése rendszertanúsítványokkal",
-  "wifi.domainOptional": "Kiszolgáló tartománya (opcionális, ajánlott)",
-  "wifi.noValidation": "A kiszolgáló ellenőrzése nélkül egy hamis hozzáférési pont megszerezheti a jelszavadat.",
   "msg.wifi_password_length": "A jelszónak 8–63 karakterből kell állnia"
 }

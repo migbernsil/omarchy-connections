@@ -21,6 +21,7 @@ import json
 import os
 import re
 import shlex
+import stat
 import subprocess
 import sys
 import tempfile
@@ -68,13 +69,38 @@ def load(uuid):
     return con, vpn
 
 
-def inline_block(tag, path):
+# Certificates and keys are small: anything bigger, or anything that isn't a
+# regular file (a FIFO, a device, a directory), is not read.
+MAX_FILE = 1024 * 1024
+# Deadline for "nmcli connection export".
+EXPORT_TIMEOUT = 30
+
+
+def read_small_file(path):
+    """The text of a regular file of at most MAX_FILE bytes, or None."""
     try:
-        with open(path, "r", encoding="utf-8") as f:
-            body = f.read().strip("\n")
+        fd = os.open(path, os.O_RDONLY | os.O_NONBLOCK | os.O_NOCTTY)
+    except OSError:
+        return None
+    try:
+        st = os.fstat(fd)
+        if not stat.S_ISREG(st.st_mode) or st.st_size > MAX_FILE:
+            return None
+        data = os.read(fd, MAX_FILE + 1)
+        if len(data) > MAX_FILE:
+            return None
+        return data.decode("utf-8")
     except (OSError, UnicodeDecodeError):
         return None
-    return "<%s>\n%s\n</%s>\n" % (tag, body, tag)
+    finally:
+        os.close(fd)
+
+
+def inline_block(tag, path):
+    text = read_small_file(path)
+    if text is None:
+        return None
+    return "<%s>\n%s\n</%s>\n" % (tag, text.strip("\n"), tag)
 
 
 def cmd_export(uuid, directory):
@@ -83,11 +109,18 @@ def cmd_export(uuid, directory):
         fail("file_not_found", directory)
     with tempfile.TemporaryDirectory() as tmp:
         raw = os.path.join(tmp, "export.ovpn")
-        r = subprocess.run(["nmcli", "connection", "export", uuid, raw], capture_output=True, text=True)
+        try:
+            r = subprocess.run(["nmcli", "connection", "export", uuid, raw], check=False, stdin=subprocess.DEVNULL,
+                               capture_output=True, text=True, errors="replace", timeout=EXPORT_TIMEOUT)
+        except subprocess.TimeoutExpired:
+            fail("export_failed", "nmcli: timeout")
+        err = (r.stderr or "")[-4096:].strip()
         if r.returncode != 0 or not os.path.exists(raw):
-            fail("export_failed", (r.stderr or "").strip().splitlines()[-1] if r.stderr else "")
-        with open(raw, encoding="utf-8") as f:
-            lines = f.read().splitlines()
+            fail("export_failed", err.splitlines()[-1] if err else "")
+        text = read_small_file(raw)
+        if text is None:
+            fail("export_failed", "")
+        lines = text.splitlines()
 
     head, blocks, seen = [], [], set()
     for line in lines:

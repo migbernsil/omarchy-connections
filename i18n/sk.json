@@ -101,6 +101,8 @@
   "msg.network_not_found": "Sieť sa nenašla. Vyhľadajte znova a skúste to znova.",
   "msg.wep_unsupported": "WEP nie je podporované (je nezabezpečené)",
   "msg.needs_password": "Táto sieť vyžaduje heslo",
+  "msg.needs_server_check": "Zadajte doménu servera a použite systémové certifikáty alebo certifikát CA siete. Bez overenia servera by falošný prístupový bod mohol získať vaše heslo.",
+  "msg.needs_server_check_saved": "Táto uložená sieť neoveruje server. Najprv v editore nastavte jej doménu a certifikát.",
   "msg.bad_password": "Nesprávne heslo",
   "msg.timeout": "Sieť neodpovedala (čas vypršal)",
   "msg.wifi_unavailable": "Wi-Fi je vypnuté alebo nedostupné",
@@ -571,7 +573,7 @@
   "wifi.desc.anonymous": "Posiela sa nešifrovane pred šifrovanou časťou, namiesto používateľského mena. Niektoré siete ju vyžadujú (napr. \"anonymous@university.edu\").",
   "wifi.desc.systemca": "Prijať server len s certifikátom od autority, ktorej systém dôveruje. Vypnite, len ak sieť používa vlastnú CA a nižšie vyberiete jej súbor.",
   "wifi.desc.ca": "Vlastná certifikačná autorita siete, ak vám ju dalo IT oddelenie.",
-  "wifi.desc.domain": "Prijať len server, ktorého certifikát je pre túto doménu. Odporúčané: bez toho by falošný prístupový bod s ľubovoľným platným certifikátom mohol získať vaše heslo.",
+  "wifi.desc.domain": "Prijať len server, ktorého certifikát je pre túto doménu. Povinné pre PEAP a TTLS: bez toho by falošný prístupový bod s ľubovoľným platným certifikátom mohol získať vaše heslo.",
   "wifi.desc.hidden": "Sieť neohlasuje svoj názov. Keď je táto voľba zapnutá, počítač ju hľadá podľa názvu.",
   "wifi.secretSaved": "Uložené — na zmenu píšte",
   "wifi.secretNone": "Nenastavené",
@@ -582,7 +584,5 @@
   "wifi.hiddenHint": "Zadajte názov siete presne tak, ako je.",
   "wifi.ssid": "Názov siete (SSID)",
   "wifi.systemCaShort": "Overiť server systémovými certifikátmi",
-  "wifi.domainOptional": "Doména servera (voliteľné, odporúčané)",
-  "wifi.noValidation": "Bez overenia servera by falošný prístupový bod mohol získať vaše heslo.",
   "msg.wifi_password_length": "Heslo musí mať 8 až 63 znakov"
 }

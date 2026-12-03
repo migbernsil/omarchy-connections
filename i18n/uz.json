@@ -101,6 +101,8 @@
   "msg.network_not_found": "Tarmoq topilmadi. Qayta qidiring va yana urinib koʻring.",
   "msg.wep_unsupported": "WEP qoʻllab-quvvatlanmaydi (xavfsiz emas)",
   "msg.needs_password": "Bu tarmoq parol talab qiladi",
+  "msg.needs_server_check": "Server domenini kiriting va tizim sertifikatlari yoki tarmoqning CA sertifikatidan foydalaning. Serverni tekshirmasdan, soxta kirish nuqtasi parolingizni olishi mumkin.",
+  "msg.needs_server_check_saved": "Bu saqlangan tarmoq serverni tekshirmaydi. Avval muharrirda uning domeni va sertifikatini sozlang.",
   "msg.bad_password": "Parol notoʻgʻri",
   "msg.timeout": "Tarmoq javob bermadi (vaqt tugadi)",
   "msg.wifi_unavailable": "Wi-Fi oʻchiq yoki mavjud emas",
@@ -570,7 +572,7 @@
   "wifi.desc.anonymous": "Shifrlangan qismdan oldin, foydalanuvchi nomi oʻrniga ochiq holda yuboriladi. Baʼzi tarmoqlar uni soʻraydi (masalan, \"anonymous@university.edu\").",
   "wifi.desc.systemca": "Serverni faqat tizim ishonadigan markaz sertifikati bilan qabul qilish. Faqat tarmoq oʻz CA sini ishlatsa va uning faylini quyida tanlasangiz oʻchiring.",
   "wifi.desc.ca": "Tarmoqning oʻz sertifikatlash markazi, agar IT boʻlimingiz uni bergan boʻlsa.",
-  "wifi.desc.domain": "Faqat sertifikati shu domen uchun boʻlgan serverni qabul qilish. Tavsiya etiladi: busiz har qanday haqiqiy sertifikatli soxta kirish nuqtasi parolingizni olishi mumkin.",
+  "wifi.desc.domain": "Faqat sertifikati shu domen uchun boʻlgan serverni qabul qilish. PEAP va TTLS uchun majburiy: busiz har qanday haqiqiy sertifikatli soxta kirish nuqtasi parolingizni olishi mumkin.",
   "wifi.desc.hidden": "Tarmoq oʻz nomini eʼlon qilmaydi. Bu yoqilganda kompyuter uni nomi boʻyicha qidiradi.",
   "wifi.secretSaved": "Saqlangan — oʻzgartirish uchun yozing",
   "wifi.secretNone": "Belgilanmagan",
@@ -581,7 +583,5 @@
   "wifi.hiddenHint": "Tarmoq nomini aynan qanday boʻlsa, shunday kiriting.",
   "wifi.ssid": "Tarmoq nomi (SSID)",
   "wifi.systemCaShort": "Serverni tizim sertifikatlari bilan tekshirish",
-  "wifi.domainOptional": "Server domeni (ixtiyoriy, tavsiya etiladi)",
-  "wifi.noValidation": "Serverni tekshirmasdan, soxta kirish nuqtasi parolingizni olishi mumkin.",
   "msg.wifi_password_length": "Parol 8 dan 63 tagacha belgidan iborat boʻlishi kerak"
 }

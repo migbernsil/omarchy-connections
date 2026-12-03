@@ -101,6 +101,8 @@
   "msg.network_not_found": "Võrku ei leitud. Otsi uuesti ja proovi siis veel.",
   "msg.wep_unsupported": "WEP pole toetatud (see on ebaturvaline)",
   "msg.needs_password": "See võrk vajab parooli",
+  "msg.needs_server_check": "Sisesta serveri domeen ja kasuta süsteemi sertifikaate või võrgu CA sertifikaati. Serverit kontrollimata võiks võltspääsupunkt sinu parooli kätte saada.",
+  "msg.needs_server_check_saved": "See salvestatud võrk ei kontrolli serverit. Määra esmalt redaktoris selle domeen ja sertifikaat.",
   "msg.bad_password": "Vale parool",
   "msg.timeout": "Võrk ei vastanud (ajalõpp)",
   "msg.wifi_unavailable": "Wi-Fi on välja lülitatud või pole saadaval",
@@ -570,7 +572,7 @@
   "wifi.desc.anonymous": "Saadetakse enne krüpteeritud osa avatekstina kasutajanime asemel. Mõni võrk nõuab seda (nt „anonymous@university.edu“).",
   "wifi.desc.systemca": "Aktsepteeri serverit ainult süsteemi usaldatud sertifitseerimisasutuse sertifikaadiga. Lülita välja ainult siis, kui võrk kasutab oma CA-d ja valid selle faili allpool.",
   "wifi.desc.ca": "Võrgu enda sertifitseerimisasutus, kui IT-osakond selle sulle andis.",
-  "wifi.desc.domain": "Aktsepteeri ainult serverit, mille sertifikaat on selle domeeni jaoks. Soovitatav: ilma selleta võiks suvalise kehtiva sertifikaadiga võltspääsupunkt sinu parooli kätte saada.",
+  "wifi.desc.domain": "Aktsepteeri ainult serverit, mille sertifikaat on selle domeeni jaoks. Kohustuslik PEAP ja TTLS puhul: ilma selleta võiks suvalise kehtiva sertifikaadiga võltspääsupunkt sinu parooli kätte saada.",
   "wifi.desc.hidden": "Võrk ei teata oma nime. Kui see on sees, otsib arvuti seda nime järgi.",
   "wifi.secretSaved": "Salvestatud — muutmiseks kirjuta",
   "wifi.secretNone": "Määramata",
@@ -581,7 +583,5 @@
   "wifi.hiddenHint": "Sisesta võrgu nimi täpselt nii, nagu see on.",
   "wifi.ssid": "Võrgu nimi (SSID)",
   "wifi.systemCaShort": "Kontrolli serverit süsteemi sertifikaatidega",
-  "wifi.domainOptional": "Serveri domeen (valikuline, soovitatav)",
-  "wifi.noValidation": "Serverit kontrollimata võiks võltspääsupunkt sinu parooli kätte saada.",
   "msg.wifi_password_length": "Paroolis peab olema 8 kuni 63 märki"
 }

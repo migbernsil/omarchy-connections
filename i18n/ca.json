@@ -101,6 +101,8 @@
   "msg.network_not_found": "No s'ha trobat la xarxa. Torna a cercar i torna-ho a provar.",
   "msg.wep_unsupported": "WEP no és compatible (és insegur)",
   "msg.needs_password": "Aquesta xarxa necessita una contrasenya",
+  "msg.needs_server_check": "Introdueix el domini del servidor i fes servir els certificats del sistema o el certificat de la CA de la xarxa. Sense comprovar el servidor, un punt d'accés fals podria obtenir la teva contrasenya.",
+  "msg.needs_server_check_saved": "Aquesta xarxa desada no comprova el servidor. Primer configura'n el domini i el certificat a l'editor.",
   "msg.bad_password": "Contrasenya incorrecta",
   "msg.timeout": "La xarxa no ha respost (temps esgotat)",
   "msg.wifi_unavailable": "El Wi-Fi està desactivat o no disponible",
@@ -571,7 +573,7 @@
   "wifi.desc.anonymous": "S'envia sense xifrar abans de la part xifrada, en lloc de l'usuari. Algunes xarxes en demanen una (p. ex. \"anonymous@university.edu\").",
   "wifi.desc.systemca": "Accepta el servidor només amb un certificat d'una autoritat en què confia el sistema. Desactiva-ho només si la xarxa fa servir la seva pròpia CA i en tries el fitxer a sota.",
   "wifi.desc.ca": "L'autoritat de certificació pròpia de la xarxa, si el teu departament d'informàtica te n'ha donat una.",
-  "wifi.desc.domain": "Accepta només un servidor el certificat del qual sigui d'aquest domini. Recomanat: sense això, un punt d'accés fals amb qualsevol certificat vàlid podria obtenir la teva contrasenya.",
+  "wifi.desc.domain": "Accepta només un servidor el certificat del qual sigui d'aquest domini. Obligatori per a PEAP i TTLS: sense això, un punt d'accés fals amb qualsevol certificat vàlid podria obtenir la teva contrasenya.",
   "wifi.desc.hidden": "La xarxa no anuncia el seu nom. Amb això activat, l'ordinador la cerca pel nom.",
   "wifi.secretSaved": "Desada — escriu per canviar-la",
   "wifi.secretNone": "No definida",
@@ -582,7 +584,5 @@
   "wifi.hiddenHint": "Escriu el nom de la xarxa exactament com és.",
   "wifi.ssid": "Nom de la xarxa (SSID)",
   "wifi.systemCaShort": "Comprova el servidor amb els certificats del sistema",
-  "wifi.domainOptional": "Domini del servidor (opcional, recomanat)",
-  "wifi.noValidation": "Sense comprovar el servidor, un punt d'accés fals podria obtenir la teva contrasenya.",
   "msg.wifi_password_length": "La contrasenya ha de tenir entre 8 i 63 caràcters"
 }

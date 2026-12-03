@@ -101,6 +101,8 @@
   "msg.network_not_found": "Rangkaian tidak ditemui. Cari semula dan cuba lagi.",
   "msg.wep_unsupported": "WEP tidak disokong (tidak selamat)",
   "msg.needs_password": "Rangkaian ini memerlukan kata laluan",
+  "msg.needs_server_check": "Masukkan domain pelayan, dan gunakan sijil sistem atau sijil CA rangkaian. Tanpa menyemak pelayan, titik akses palsu boleh mendapatkan kata laluan anda.",
+  "msg.needs_server_check_saved": "Rangkaian yang disimpan ini tidak menyemak pelayan. Tetapkan domain dan sijilnya dalam editor dahulu.",
   "msg.bad_password": "Kata laluan salah",
   "msg.timeout": "Rangkaian tidak menjawab (tamat masa)",
   "msg.wifi_unavailable": "Wi-Fi dimatikan atau tidak tersedia",
@@ -569,7 +571,7 @@
   "wifi.desc.anonymous": "Dihantar tanpa penyulitan sebelum bahagian yang disulitkan, menggantikan nama pengguna. Sesetengah rangkaian memintanya (cth. \"anonymous@university.edu\").",
   "wifi.desc.systemca": "Terima pelayan hanya dengan sijil daripada pihak berkuasa yang dipercayai sistem. Matikan hanya jika rangkaian menggunakan CA sendiri dan anda memilih failnya di bawah.",
   "wifi.desc.ca": "Pihak berkuasa sijil rangkaian itu sendiri, jika jabatan IT anda memberikannya.",
-  "wifi.desc.domain": "Terima hanya pelayan yang sijilnya untuk domain ini. Disyorkan: tanpanya, titik akses palsu dengan mana-mana sijil sah boleh mendapatkan kata laluan anda.",
+  "wifi.desc.domain": "Terima hanya pelayan yang sijilnya untuk domain ini. Wajib untuk PEAP dan TTLS: tanpanya, titik akses palsu dengan mana-mana sijil sah boleh mendapatkan kata laluan anda.",
   "wifi.desc.hidden": "Rangkaian tidak mengumumkan namanya. Jika ini hidup, komputer mencarinya mengikut nama.",
   "wifi.secretSaved": "Disimpan — taip untuk menukar",
   "wifi.secretNone": "Belum ditetapkan",
@@ -580,7 +582,5 @@
   "wifi.hiddenHint": "Taip nama rangkaian tepat seperti asalnya.",
   "wifi.ssid": "Nama rangkaian (SSID)",
   "wifi.systemCaShort": "Semak pelayan dengan sijil sistem",
-  "wifi.domainOptional": "Domain pelayan (pilihan, disyorkan)",
-  "wifi.noValidation": "Tanpa menyemak pelayan, titik akses palsu boleh mendapatkan kata laluan anda.",
   "msg.wifi_password_length": "Kata laluan mesti mempunyai 8 hingga 63 aksara"
 }

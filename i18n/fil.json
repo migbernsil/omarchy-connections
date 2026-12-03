@@ -101,6 +101,8 @@
   "msg.network_not_found": "Hindi nakita ang network. Maghanap ulit at subukang muli.",
   "msg.wep_unsupported": "Hindi suportado ang WEP (hindi ito ligtas)",
   "msg.needs_password": "Kailangan ng password ang network na ito",
+  "msg.needs_server_check": "Ilagay ang domain ng server, at gamitin ang mga certificate ng system o ang CA certificate ng network. Kung hindi susuriin ang server, makukuha ng pekeng access point ang iyong password.",
+  "msg.needs_server_check_saved": "Hindi sinusuri ng naka-save na network na ito ang server. Itakda muna ang domain at certificate nito sa editor.",
   "msg.bad_password": "Maling password",
   "msg.timeout": "Hindi sumagot ang network (nag-time out)",
   "msg.wifi_unavailable": "Naka-off o hindi available ang Wi-Fi",
@@ -570,7 +572,7 @@
   "wifi.desc.anonymous": "Ipinapadala nang hindi naka-encrypt bago ang naka-encrypt na bahagi, sa halip na ang username. May mga network na humihingi nito (hal. \"anonymous@university.edu\").",
   "wifi.desc.systemca": "Tanggapin lang ang server kung may certificate ito mula sa awtoridad na pinagkakatiwalaan ng system. I-off lang kung gumagamit ang network ng sarili nitong CA at pipiliin mo ang file nito sa ibaba.",
   "wifi.desc.ca": "Ang sariling certificate authority ng network, kung binigyan ka ng iyong IT department.",
-  "wifi.desc.domain": "Tanggapin lang ang server na ang certificate ay para sa domain na ito. Inirerekomenda: kung wala ito, makukuha ng pekeng access point na may anumang valid na certificate ang iyong password.",
+  "wifi.desc.domain": "Tanggapin lang ang server na ang certificate ay para sa domain na ito. Kailangan para sa PEAP at TTLS: kung wala ito, makukuha ng pekeng access point na may anumang valid na certificate ang iyong password.",
   "wifi.desc.hidden": "Hindi ina-anunsyo ng network ang pangalan nito. Kapag naka-on ito, hahanapin ito ng computer ayon sa pangalan.",
   "wifi.secretSaved": "Naka-save — mag-type para baguhin",
   "wifi.secretNone": "Hindi nakatakda",
@@ -581,7 +583,5 @@
   "wifi.hiddenHint": "I-type ang pangalan ng network nang eksakto.",
   "wifi.ssid": "Pangalan ng network (SSID)",
   "wifi.systemCaShort": "Suriin ang server gamit ang mga certificate ng system",
-  "wifi.domainOptional": "Domain ng server (opsyonal, inirerekomenda)",
-  "wifi.noValidation": "Kung hindi susuriin ang server, makukuha ng pekeng access point ang iyong password.",
   "msg.wifi_password_length": "Dapat 8 hanggang 63 character ang password"
 }

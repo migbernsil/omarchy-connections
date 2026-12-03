@@ -101,6 +101,8 @@
   "msg.network_not_found": "Rede não encontrada. Busque de novo e tente outra vez.",
   "msg.wep_unsupported": "WEP não é suportado (é inseguro)",
   "msg.needs_password": "Esta rede precisa de senha",
+  "msg.needs_server_check": "Digite o domínio do servidor e use os certificados do sistema ou o certificado da CA da rede. Sem verificar o servidor, um ponto de acesso falso poderia obter sua senha.",
+  "msg.needs_server_check_saved": "Esta rede salva não verifica o servidor. Configure primeiro o domínio e o certificado dela no editor.",
   "msg.bad_password": "Senha incorreta",
   "msg.timeout": "A rede não respondeu (tempo esgotado)",
   "msg.wifi_unavailable": "Wi-Fi desligado ou indisponível",
@@ -571,7 +573,7 @@
   "wifi.desc.anonymous": "Enviada sem criptografia antes da parte criptografada, no lugar do usuário. Algumas redes pedem uma (ex.: \"anonymous@university.edu\").",
   "wifi.desc.systemca": "Aceitar o servidor só com um certificado de uma autoridade em que o sistema confia. Desligue só se a rede usar sua própria CA e você escolher o arquivo dela abaixo.",
   "wifi.desc.ca": "A autoridade certificadora própria da rede, se o seu departamento de TI forneceu uma.",
-  "wifi.desc.domain": "Aceitar só um servidor cujo certificado seja deste domínio. Recomendado: sem isso, um ponto de acesso falso com qualquer certificado válido poderia obter sua senha.",
+  "wifi.desc.domain": "Aceitar só um servidor cujo certificado seja deste domínio. Obrigatório para PEAP e TTLS: sem isso, um ponto de acesso falso com qualquer certificado válido poderia obter sua senha.",
   "wifi.desc.hidden": "A rede não anuncia o nome. Com isto ligado, o computador a procura pelo nome.",
   "wifi.secretSaved": "Salva — digite para alterar",
   "wifi.secretNone": "Não definida",
@@ -582,7 +584,5 @@
   "wifi.hiddenHint": "Digite o nome da rede exatamente como ele é.",
   "wifi.ssid": "Nome da rede (SSID)",
   "wifi.systemCaShort": "Verificar o servidor com certificados do sistema",
-  "wifi.domainOptional": "Domínio do servidor (opcional, recomendado)",
-  "wifi.noValidation": "Sem verificar o servidor, um ponto de acesso falso poderia obter sua senha.",
   "msg.wifi_password_length": "A senha deve ter de 8 a 63 caracteres"
 }

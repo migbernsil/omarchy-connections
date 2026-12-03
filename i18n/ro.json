@@ -101,6 +101,8 @@
   "msg.network_not_found": "Rețeaua nu a fost găsită. Caută din nou și reîncearcă.",
   "msg.wep_unsupported": "WEP nu este acceptat (este nesigur)",
   "msg.needs_password": "Această rețea necesită o parolă",
+  "msg.needs_server_check": "Introdu domeniul serverului și folosește certificatele sistemului sau certificatul CA al rețelei. Fără verificarea serverului, un punct de acces fals ți-ar putea obține parola.",
+  "msg.needs_server_check_saved": "Această rețea salvată nu verifică serverul. Setează mai întâi domeniul și certificatul ei în editor.",
   "msg.bad_password": "Parolă greșită",
   "msg.timeout": "Rețeaua nu a răspuns (timp expirat)",
   "msg.wifi_unavailable": "Wi-Fi este oprit sau indisponibil",
@@ -571,7 +573,7 @@
   "wifi.desc.anonymous": "Trimisă necriptat înainte de partea criptată, în locul numelui de utilizator. Unele rețele o cer (ex. \"anonymous@university.edu\").",
   "wifi.desc.systemca": "Acceptă serverul doar cu un certificat de la o autoritate în care sistemul are încredere. Dezactivează doar dacă rețeaua folosește propria CA și îi alegi fișierul mai jos.",
   "wifi.desc.ca": "Autoritatea de certificare proprie a rețelei, dacă ți-a dat-o departamentul IT.",
-  "wifi.desc.domain": "Acceptă doar un server al cărui certificat este pentru acest domeniu. Recomandat: fără el, un punct de acces fals cu orice certificat valid ți-ar putea obține parola.",
+  "wifi.desc.domain": "Acceptă doar un server al cărui certificat este pentru acest domeniu. Obligatoriu pentru PEAP și TTLS: fără el, un punct de acces fals cu orice certificat valid ți-ar putea obține parola.",
   "wifi.desc.hidden": "Rețeaua nu își anunță numele. Cu această opțiune pornită, computerul o caută după nume.",
   "wifi.secretSaved": "Salvată — tastează pentru a schimba",
   "wifi.secretNone": "Nesetată",
@@ -582,7 +584,5 @@
   "wifi.hiddenHint": "Tastează numele rețelei exact așa cum este.",
   "wifi.ssid": "Numele rețelei (SSID)",
   "wifi.systemCaShort": "Verifică serverul cu certificatele sistemului",
-  "wifi.domainOptional": "Domeniul serverului (opțional, recomandat)",
-  "wifi.noValidation": "Fără verificarea serverului, un punct de acces fals ți-ar putea obține parola.",
   "msg.wifi_password_length": "Parola trebuie să aibă între 8 și 63 de caractere"
 }

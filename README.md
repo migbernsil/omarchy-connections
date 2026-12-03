@@ -159,6 +159,10 @@ o.window({ class = "^org.quickshell$", title = "^Connections$" }, { float = true
 - Secrets you choose to save are stored by NetworkManager in
   `/etc/NetworkManager/system-connections`, which only root can read. Secrets set to
   "always ask" are kept in memory only, for that connection.
+- Enterprise Wi-Fi with a password (PEAP, TTLS): the password is only sent to a server
+  whose certificate is for the domain you enter and is signed by an authority the system
+  trusts or by the network's own CA certificate. Without that check, a fake access point
+  could get the password, so the panel doesn't allow it.
 - The private keys and preshared keys of WireGuard and OpenVPN never reach the panel.
 - Backups never include secrets.
 - No telemetry and no logs of your activity.

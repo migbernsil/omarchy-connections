@@ -101,6 +101,8 @@
   "msg.network_not_found": "Netzwerk nicht gefunden. Suche erneut und versuche es noch einmal.",
   "msg.wep_unsupported": "WEP wird nicht unterstützt (unsicher)",
   "msg.needs_password": "Dieses Netzwerk benötigt ein Passwort",
+  "msg.needs_server_check": "Gib die Serverdomain ein und nutze die Systemzertifikate oder das CA-Zertifikat des Netzwerks. Ohne Prüfung des Servers könnte ein gefälschter Access Point dein Passwort erhalten.",
+  "msg.needs_server_check_saved": "Dieses gespeicherte Netzwerk prüft den Server nicht. Lege zuerst im Editor seine Domain und sein Zertifikat fest.",
   "msg.bad_password": "Falsches Passwort",
   "msg.timeout": "Das Netzwerk hat nicht geantwortet (Zeitüberschreitung)",
   "msg.wifi_unavailable": "Wi-Fi ist aus oder nicht verfügbar",
@@ -570,7 +572,7 @@
   "wifi.desc.anonymous": "Wird vor dem verschlüsselten Teil im Klartext statt des Benutzernamens gesendet. Manche Netzwerke verlangen eine (z. B. \"anonymous@university.edu\").",
   "wifi.desc.systemca": "Server nur mit einem Zertifikat einer vom System vertrauten Stelle akzeptieren. Nur ausschalten, wenn das Netzwerk eine eigene CA nutzt und du deren Datei unten wählst.",
   "wifi.desc.ca": "Die eigene Zertifizierungsstelle des Netzwerks, falls deine IT-Abteilung dir eine gegeben hat.",
-  "wifi.desc.domain": "Nur einen Server akzeptieren, dessen Zertifikat für diese Domain gilt. Empfohlen: Ohne das könnte ein gefälschter Access Point mit beliebigem gültigem Zertifikat dein Passwort erhalten.",
+  "wifi.desc.domain": "Nur einen Server akzeptieren, dessen Zertifikat für diese Domain gilt. Pflicht für PEAP und TTLS: Ohne das könnte ein gefälschter Access Point mit beliebigem gültigem Zertifikat dein Passwort erhalten.",
   "wifi.desc.hidden": "Das Netzwerk sendet seinen Namen nicht. Ist dies an, sucht der Computer es per Name.",
   "wifi.secretSaved": "Gespeichert — tippen zum Ändern",
   "wifi.secretNone": "Nicht gesetzt",
@@ -581,7 +583,5 @@
   "wifi.hiddenHint": "Gib den Netzwerknamen exakt ein.",
   "wifi.ssid": "Netzwerkname (SSID)",
   "wifi.systemCaShort": "Server mit Systemzertifikaten prüfen",
-  "wifi.domainOptional": "Serverdomain (optional, empfohlen)",
-  "wifi.noValidation": "Ohne Prüfung des Servers könnte ein gefälschter Access Point dein Passwort erhalten.",
   "msg.wifi_password_length": "Das Passwort muss 8 bis 63 Zeichen haben"
 }

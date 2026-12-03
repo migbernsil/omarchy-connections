@@ -101,6 +101,8 @@
   "msg.network_not_found": "Netværket blev ikke fundet. Søg igen og prøv igen.",
   "msg.wep_unsupported": "WEP understøttes ikke (det er usikkert)",
   "msg.needs_password": "Dette netværk kræver en adgangskode",
+  "msg.needs_server_check": "Angiv serverdomænet, og brug systemets certifikater eller netværkets CA-certifikat. Uden kontrol af serveren kan et falsk adgangspunkt få fat i din adgangskode.",
+  "msg.needs_server_check_saved": "Dette gemte netværk kontrollerer ikke serveren. Angiv først dets domæne og certifikat i editoren.",
   "msg.bad_password": "Forkert adgangskode",
   "msg.timeout": "Netværket svarede ikke (timeout)",
   "msg.wifi_unavailable": "Wi-Fi er slået fra eller utilgængeligt",
@@ -570,7 +572,7 @@
   "wifi.desc.anonymous": "Sendes ukrypteret før den krypterede del i stedet for brugernavnet. Nogle netværk kræver en (f.eks. \"anonymous@university.edu\").",
   "wifi.desc.systemca": "Accepter kun serveren med et certifikat fra en myndighed, systemet stoler på. Slå det kun fra, hvis netværket bruger sin egen CA, og du vælger dens fil nedenfor.",
   "wifi.desc.ca": "Netværkets egen certifikatmyndighed, hvis din IT-afdeling har givet dig en.",
-  "wifi.desc.domain": "Accepter kun en server, hvis certifikat er til dette domæne. Anbefalet: uden det kan et falsk adgangspunkt med et hvilket som helst gyldigt certifikat få fat i din adgangskode.",
+  "wifi.desc.domain": "Accepter kun en server, hvis certifikat er til dette domæne. Påkrævet for PEAP og TTLS: uden det kan et falsk adgangspunkt med et hvilket som helst gyldigt certifikat få fat i din adgangskode.",
   "wifi.desc.hidden": "Netværket udsender ikke sit navn. Med dette slået til leder computeren efter det ved navn.",
   "wifi.secretSaved": "Gemt — skriv for at ændre",
   "wifi.secretNone": "Ikke angivet",
@@ -581,7 +583,5 @@
   "wifi.hiddenHint": "Skriv netværksnavnet præcis, som det er.",
   "wifi.ssid": "Netværksnavn (SSID)",
   "wifi.systemCaShort": "Kontroller serveren med systemets certifikater",
-  "wifi.domainOptional": "Serverdomæne (valgfrit, anbefalet)",
-  "wifi.noValidation": "Uden kontrol af serveren kan et falsk adgangspunkt få fat i din adgangskode.",
   "msg.wifi_password_length": "Adgangskoden skal have 8 til 63 tegn"
 }

@@ -36,6 +36,7 @@ Item {
   property string wifiFormEap: "peap"
   property string wifiFormPhase2: "mschapv2"
   property bool wifiFormSystemCa: true
+  property string wifiFormCa: ""          // the network's own CA file, when the system's authorities are off
   property bool pwBusy: false            // connecting with the typed password
   property string pwError: ""            // error shown inside the dialog
 
@@ -83,6 +84,7 @@ Item {
     root.wifiFormEap = "peap"
     root.wifiFormPhase2 = "mschapv2"
     root.wifiFormSystemCa = true
+    root.wifiFormCa = ""
     root.pwBusy = false
     root.pwError = ""
     pwField.text = ""; ssidField.text = ""; identityField.text = ""; domainField.text = ""
@@ -111,7 +113,9 @@ Item {
     if (secSelect.visible) l.push(secSelect)
     if (eapSelect.visible) l.push(eapSelect, phase2Select, identityField)
     if (pwField.visible) l.push(pwField)
-    if (systemCaSwitch.visible) l.push(systemCaSwitch, domainField)
+    if (systemCaSwitch.visible) l.push(systemCaSwitch)
+    if (caPick.visible) l.push(caPick)
+    if (domainField.visible) l.push(domainField)
     return l
   }
   function wifiFormNext(item, step) {
@@ -122,8 +126,20 @@ Item {
     var sec = root.wifiFormSecurity(), pw = pwField.text
     if (root.wifiFormSsid() === "" || root.wifiFormSsid().length > 32) return false
     if (sec === "open") return true
-    if (sec === "wpa-eap") return identityField.text.trim() !== "" && pw !== ""
+    if (sec === "wpa-eap") return identityField.text.trim() !== "" && pw !== "" && root.wifiFormServerChecked()
     return (pw.length >= 8 && pw.length <= 63) || /^[0-9A-Fa-f]{64}$/.test(pw)
+  }
+  // Enterprise: the password only goes to a server that proves who it is (its
+  // domain, and the system's authorities or the network's own CA).
+  function wifiFormServerChecked() {
+    return domainField.text.trim() !== "" && (root.wifiFormSystemCa || root.wifiFormCa !== "")
+  }
+  function pickWifiFormCa() {
+    run(["pick-file", root.t("field.wifi:ca")], function(res) {
+      if (!res.ok) { root.pwError = root.messageOf(res); return }
+      if (res.arg) root.wifiFormCa = res.arg
+      caPick.forceActiveFocus()
+    })
   }
   // Enter in a field: moves to the next one, or connects if everything is filled in.
   function wifiFieldAccepted(item) {
@@ -142,7 +158,8 @@ Item {
     if (root.wifiForm === "hidden") { req.hidden = true; req.security = sec }
     if (sec === "wpa-eap")
       req.eap = { method: root.wifiFormEap, phase2: root.wifiFormPhase2, identity: identityField.text.trim(),
-                  systemCa: root.wifiFormSystemCa, domain: domainField.text.trim() }
+                  systemCa: root.wifiFormSystemCa, ca: root.wifiFormSystemCa ? "" : root.wifiFormCa,
+                  domain: domainField.text.trim() }
     pwField.text = ""
     root.pwBusy = true
     root.pwError = ""
@@ -370,6 +387,12 @@ Item {
         if (miss.length) return { msg: root.t("wifi.needField").arg(miss.map(root.fieldLabel).join(", ")), key: miss[0] }
       } else if (String(d["wifi:password"] || "") === "" && !info.passwordSaved) {
         return { msg: root.t("wifi.needField").arg(root.fieldLabel("wifi:password")), key: "wifi:password" }
+      }
+      // PEAP/TTLS: same rule as the backend (wifi_server_checked).
+      if (/(^|,)(peap|ttls)(,|$)/.test(eap)) {
+        if (String(d["wifi:domain"] || "").trim() === "") return { msg: root.t("msg.needs_server_check"), key: "wifi:domain" }
+        if (String(d["wifi:systemca"] || "") !== "yes" && String(d["wifi:ca"] || "") === "")
+          return { msg: root.t("msg.needs_server_check"), key: "wifi:systemca" }
       }
     }
     return ""
@@ -4681,12 +4704,34 @@ Item {
                 }
                 Label { text: root.t("wifi.systemCaShort"); font.pixelSize: Style.font.bodySmall; Layout.fillWidth: true; wrapMode: Text.Wrap }
               }
+              // System authorities off: the network's own CA certificate.
+              RowLayout {
+                visible: root.wifiFormSecurity() === "wpa-eap" && !root.wifiFormSystemCa
+                Layout.fillWidth: true
+                spacing: root.colGap
+                Label {
+                  text: root.wifiFormCa !== "" ? root.wifiFormCa.replace(/^.*\//, "") : root.t("field.wifi:ca")
+                  color: root.wifiFormCa !== "" ? root.fg : root.dim
+                  font.pixelSize: Style.font.bodySmall
+                  elide: Text.ElideMiddle
+                  Layout.fillWidth: true
+                }
+                SmallButton {
+                  id: caPick
+                  enabled: !root.pwBusy
+                  text: root.wifiFormCa === "" ? root.t("ovpn.choose") : root.t("ovpn.replace")
+                  onClicked: root.pickWifiFormCa()
+                  KeyNavigation.tab: root.wifiFormNext(caPick, 1)
+                  KeyNavigation.backtab: root.wifiFormNext(caPick, -1)
+                  Keys.onEscapePressed: root.closePassword()
+                }
+              }
               FlatField {
                 id: domainField
                 visible: root.wifiFormSecurity() === "wpa-eap"
                 Layout.fillWidth: true
                 enabled: !root.pwBusy
-                placeholderText: root.t("wifi.domainOptional")
+                placeholderText: root.t("field.wifi:domain")
                 font.family: root.fontFamily
                 font.pixelSize: Style.font.bodySmall
                 KeyNavigation.tab: root.wifiFormNext(domainField, 1)
@@ -4695,9 +4740,9 @@ Item {
                 Keys.onEscapePressed: root.closePassword()
               }
               Label {
-                visible: root.wifiFormSecurity() === "wpa-eap" && !root.wifiFormSystemCa
-                text: "󰀦  " + root.t("wifi.noValidation")
-                color: root.urgent
+                visible: root.wifiFormSecurity() === "wpa-eap" && !root.wifiFormServerChecked()
+                text: root.t("msg.needs_server_check")
+                color: root.dim
                 font.pixelSize: Style.font.caption
                 wrapMode: Text.Wrap
                 Layout.fillWidth: true

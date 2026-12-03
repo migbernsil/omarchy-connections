@@ -772,10 +772,10 @@ conn_restore() {
 
 # Request on stdin (1 JSON line; never on the command line, where other processes
 # would see the password): {password, hidden, security, eap:{method, phase2, identity,
-# anonymous, systemCa, domain}}. "hidden" and "security" are for hidden networks
+# anonymous, systemCa, ca, domain}}. "hidden" and "security" are for hidden networks
 # (they don't show up in scans); "eap" for enterprise networks (802.1X).
 wifi_connect() {
-  local ssid=$1 pw="" dev sec="" uuid="" out created=0 req="" hidden=false secret_key=802-11-wireless-security.psk
+  local ssid=$1 pw="" dev sec="" uuid="" out created=0 req="" hidden=false secret_key=802-11-wireless-security.psk new_ca=""
   # An SSID is at most 32 bytes (not characters: "ç" takes two).
   [[ -n $ssid ]] && (($(printf '%s' "$ssid" | wc -c) <= 32)) || fail invalid_ssid
   [[ -t 0 ]] || IFS= read -r -n 16384 req || true
@@ -794,8 +794,12 @@ wifi_connect() {
   done
 
   # Saved enterprise profile: the new password (if any) is the 802.1X one.
-  [[ -n $uuid && $(nmcli -g 802-11-wireless-security.key-mgmt connection show "$uuid" 2>/dev/null) == wpa-eap ]] &&
+  if [[ -n $uuid && $(nmcli -g 802-11-wireless-security.key-mgmt connection show "$uuid" 2>/dev/null) == wpa-eap ]]; then
     secret_key=802-1x.password
+    # A new password for a saved PEAP/TTLS profile that doesn't check the server:
+    # it is fixed in the editor first.
+    [[ -n $pw ]] && ! wifi_profile_checks_server "$uuid" && fail needs_server_check_saved
+  fi
   if [[ -z $uuid ]]; then
     local km
     if $hidden; then
@@ -827,23 +831,33 @@ wifi_connect() {
     wpa-eap)
       # Enterprise: PEAP or TTLS with username and password (with certificates,
       # TLS, it is created and completed in the editor).
-      local m p2 id anon dom
+      local m p2 id anon dom ca sysca
       m=$(jq -r '.eap.method // "peap"' <<<"$req"); p2=$(jq -r '.eap.phase2 // "mschapv2"' <<<"$req")
       id=$(jq -r '.eap.identity // ""' <<<"$req"); anon=$(jq -r '.eap.anonymous // ""' <<<"$req")
-      dom=$(jq -r '.eap.domain // ""' <<<"$req")
+      dom=$(jq -r '.eap.domain // ""' <<<"$req"); ca=$(jq -r '.eap.ca // ""' <<<"$req")
+      sysca=$(jq -r '.eap | if has("systemCa") then .systemCa else true end' <<<"$req")   # ("false // true" would give true)
       [[ $m == peap || $m == ttls ]] || fail invalid_value eap
       wifi_valid phase2 "$p2" && [[ -n $p2 ]] || fail invalid_value phase2
       [[ -n $id ]] && wifi_valid identity "$id" || fail invalid_value identity
       wifi_valid anonymous "$anon" || fail invalid_value anonymous
       wifi_valid domain "$dom" || fail invalid_value domain
+      wifi_valid ca "$ca" || fail invalid_value ca
+      # The password only goes to a server that proves who it is: a certificate
+      # for this domain, signed by an authority the system trusts or by the
+      # network's own CA. Without both, a fake access point could get it.
+      [[ -n ${dom// /} && ($sysca == true || -n $ca) ]] || fail needs_server_check
       [[ -n $pw ]] || fail needs_password
       args+=(wifi-sec.key-mgmt wpa-eap 802-1x.eap "$m" 802-1x.phase2-auth "$p2" 802-1x.identity "$id")
+      args+=(802-1x.domain-suffix-match "$dom")
       [[ -n $anon ]] && args+=(802-1x.anonymous-identity "$anon")
-      [[ -n $dom ]] && args+=(802-1x.domain-suffix-match "$dom")
-      [[ $(jq -r '.eap.systemCa // true' <<<"$req") == true ]] && args+=(802-1x.system-ca-certs yes)
+      if [[ -n $ca ]]; then
+        new_ca=$(wifi_store_cert "$ssid" ca "$ca") || fail save_failed ca
+        args+=(802-1x.ca-cert "$new_ca")
+      fi
+      [[ $sysca == true ]] && args+=(802-1x.system-ca-certs yes)
       secret_key=802-1x.password ;;
     esac
-    out=$(nmcli connection add "${args[@]}" 2>&1) || fail nmcli "$out"
+    out=$(nmcli connection add "${args[@]}" 2>&1) || { [[ -n $new_ca ]] && rm -f -- "$new_ca"; fail nmcli "$out"; }
     uuid=$(grep -oE '[0-9a-f-]{36}' <<<"$out" | head -1)
     created=1
   fi
@@ -852,11 +866,20 @@ wifi_connect() {
   # NetworkManager loops (asks for authentication, retries with the same
   # password, ...) and nmcli doesn't fail right away; so we detect the 2nd
   # authentication request and stop there.
-  local log fifo mon up mfd line auth=0 result="" deadline
-  log=$(mktemp); fifo=$(mktemp -u); mkfifo "$fifo"
-  nmcli device monitor "$dev" >"$fifo" 2>/dev/null &
+  # The device monitor's output comes through a FIFO inside a private directory
+  # (mktemp -d, mode 0700). Every step is checked, and the FIFO is opened
+  # read-write, which never blocks: nothing can stall before the deadline starts.
+  local log="" tdir="" mon up mfd="" line auth=0 result="" deadline
+  if ! { tdir=$(mktemp -d) && log=$tdir/up.log && mkfifo -m 600 "$tdir/monitor" && exec {mfd}<>"$tdir/monitor"; } 2>/dev/null; then
+    [[ -n $tdir ]] && rm -rf -- "$tdir"
+    if ((created)); then
+      nmcli connection delete "$uuid" >/dev/null 2>&1
+      [[ -n $new_ca ]] && delete_unused_certs "$new_ca"
+    fi
+    fail save_failed tmp
+  fi
+  nmcli device monitor "$dev" >"$tdir/monitor" 2>/dev/null &
   mon=$!
-  exec {mfd}<"$fifo"; rm -f "$fifo"
   if [[ -n $pw ]]; then
     nmcli --wait 40 connection up "$uuid" passwd-file <(printf '%s:%s\n' "$secret_key" "$pw") >"$log" 2>&1 &
   else
@@ -888,7 +911,7 @@ wifi_connect() {
     nmcli connection down "$uuid" >/dev/null 2>&1
   fi
   wait "$up" 2>/dev/null
-  out=$(cat "$log"); rm -f "$log"
+  out=$(cat "$log"); rm -rf -- "$tdir"
 
   case $result in
   ok)
@@ -896,7 +919,10 @@ wifi_connect() {
     ok connected_to "$ssid" ;;
   *)
     # New network that failed: don't leave a useless profile (or the wrong password) saved.
-    ((created)) && nmcli connection delete "$uuid" >/dev/null 2>&1
+    if ((created)); then
+      nmcli connection delete "$uuid" >/dev/null 2>&1
+      [[ -n $new_ca ]] && delete_unused_certs "$new_ca"
+    fi
     [[ $result == badpw ]] && fail bad_password
     [[ $result == timeout ]] && fail timeout
     grep -qiE "secrets were required|802-1x|psk" <<<"$out" && fail bad_password
@@ -947,6 +973,34 @@ wifi_sec_json() {
     '{data:$data, certs:$certs, pskSaved:$psk, passwordSaved:$pw, keyPassSaved:$kp}'
 }
 
+# Copies a chosen 802.1X file into CERT_DIR (owner-only) and prints the new path.
+wifi_store_cert() {
+  local name ext dest
+  name=$(printf '%s' "$1" | tr -c 'A-Za-z0-9._\n-' '-' | tr -d '\n' | head -c 40)
+  [[ -n $name ]] || name=wifi
+  ext=${3##*.}; [[ $ext =~ ^[A-Za-z0-9]{1,5}$ && $ext != "$3" ]] || ext=pem
+  mkdir -p "$CERT_DIR/802-1x" || return 1
+  dest="$CERT_DIR/802-1x/$name-$2-$(date +%Y%m%d%H%M%S%N).$ext"
+  install -m 600 -- "$3" "$dest" || return 1
+  printf '%s\n' "$dest"
+}
+
+# PEAP and TTLS send a password to the server. They are only accepted when the
+# server must prove who it is: a domain to match its certificate, and a trust
+# anchor (the system's authorities or the network's own CA). Arguments: EAP
+# method(s), domain, system-ca-certs (yes/no), CA file.
+wifi_server_checked() {
+  [[ ,$1, == *,peap,* || ,$1, == *,ttls,* ]] || return 0
+  [[ -n ${2// /} && ($3 == yes || -n $4) ]]
+}
+
+wifi_profile_checks_server() {
+  local dom
+  dom=$(nm_get 802-1x.domain-suffix-match "$1")
+  [[ -n $dom ]] || dom=$(nm_get 802-1x.domain-match "$1")
+  wifi_server_checked "$(nm_get 802-1x.eap "$1")" "$dom" "$(nm_get 802-1x.system-ca-certs "$1")" "$(nm_get 802-1x.ca-cert "$1")"
+}
+
 wifi_valid() {
   local k=$1 v=$2
   case $k in
@@ -964,6 +1018,15 @@ wifi_valid() {
 # private key password (no line breaks).
 wifi_psk_ok() { [[ ${#1} -ge 8 && ${#1} -le 63 ]] || [[ $1 =~ ^[0-9A-Fa-f]{64}$ ]]; }
 
+# A Wi-Fi key's value once the request is applied: the new one, or the saved one.
+wifi_after() {
+  if jq -e --arg k "$2" '.set // {} | has($k)' <<<"$1" >/dev/null; then
+    jq -r --arg k "$2" '.set[$k] | tostring' <<<"$1"
+  else
+    local v; v=$(nm_get "${WIFI_KEYS[$2]}" "$3"); printf '%s\n' "${v#file://}"
+  fi
+}
+
 # Validates the request before touching the profile (and before the backup).
 wifi_check() {
   local uuid=$1 json=$2 k v sec
@@ -975,6 +1038,15 @@ wifi_check() {
   v=$(jq -r '.secrets.psk // ""' <<<"$json")
   [[ -z $v ]] || wifi_psk_ok "$v" || fail wifi_password_length
   sec=$(jq -r '.set.security // ""' <<<"$json")
+  # Enterprise with a password (PEAP/TTLS): the resulting profile must check the server.
+  local f_sec f_eap f_dom f_sys f_ca
+  f_sec=$(wifi_after "$json" security "$uuid"); [[ -n $f_sec ]] || f_sec=open
+  if [[ $f_sec == wpa-eap ]]; then
+    f_eap=$(wifi_after "$json" eap "$uuid"); f_dom=$(wifi_after "$json" domain "$uuid")
+    jq -e '.set // {} | has("domain")' <<<"$json" >/dev/null || [[ -n $f_dom ]] || f_dom=$(nm_get 802-1x.domain-match "$uuid")
+    f_sys=$(wifi_after "$json" systemca "$uuid"); f_ca=$(wifi_after "$json" ca "$uuid")
+    wifi_server_checked "$f_eap" "$f_dom" "$f_sys" "$f_ca" || fail needs_server_check
+  fi
   # Switching to WPA/WPA3 Personal with no saved or new password: it couldn't connect.
   if [[ $sec == wpa-psk || $sec == sae ]] && [[ -z $v ]] &&
     [[ -z $(nmcli -s -g 802-11-wireless-security.psk connection show "$uuid" 2>/dev/null) ]]; then
@@ -985,17 +1057,14 @@ wifi_check() {
 
 # Saves the security: type (key-mgmt), 802.1X and secrets.
 apply_wifi() {
-  local uuid=$1 json=$2 k v args=() out sec dest ext name
+  local uuid=$1 json=$2 k v args=() out sec dest name
   sec=$(jq -r '.set.security // ""' <<<"$json")
   name=$(nmcli -g connection.id connection show "$uuid" 2>/dev/null | head -1 | tr -c 'A-Za-z0-9._\n-' '-' | tr -d '\n' | head -c 40)
   [[ -n $name ]] || name=wifi
   while IFS= read -r -d '' k && IFS= read -r -d '' v; do
     [[ $k == security ]] && continue
     if [[ $WIFI_FILES == *" $k "* && -n $v && $v != "$CERT_DIR"/* ]]; then
-      mkdir -p "$CERT_DIR/802-1x"
-      ext=${v##*.}; [[ $ext =~ ^[A-Za-z0-9]{1,5}$ && $ext != "$v" ]] || ext=pem
-      dest="$CERT_DIR/802-1x/$name-$k-$(date +%Y%m%d%H%M%S%N).$ext"
-      install -m 600 -- "$v" "$dest" || fail save_failed "$k"
+      dest=$(wifi_store_cert "$name" "$k" "$v") || fail save_failed "$k"
       v=$dest
     fi
     args+=("${WIFI_KEYS[$k]}" "$v")

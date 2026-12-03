@@ -101,6 +101,8 @@
   "msg.network_not_found": "Níor aimsíodh an líonra. Cuardaigh arís agus bain triail eile as.",
   "msg.wep_unsupported": "Ní thacaítear le WEP (tá sé neamhshlán)",
   "msg.needs_password": "Teastaíonn pasfhocal ón líonra seo",
+  "msg.needs_server_check": "Cuir isteach fearann an fhreastalaí, agus úsáid teastais an chórais nó teastas CA an líonra. Gan an freastalaí a sheiceáil, d'fhéadfadh pointe rochtana bréige do phasfhocal a fháil.",
+  "msg.needs_server_check_saved": "Ní sheiceálann an líonra sábháilte seo an freastalaí. Socraigh a fhearann agus a theastas san eagarthóir ar dtús.",
   "msg.bad_password": "Pasfhocal mícheart",
   "msg.timeout": "Níor fhreagair an líonra (am istigh)",
   "msg.wifi_unavailable": "Tá Wi-Fi múchta nó níl sé ar fáil",
@@ -573,7 +575,7 @@
   "wifi.desc.anonymous": "Seoltar gan chriptiú é roimh an gcuid chriptithe, in ionad an ainm úsáideora. Iarrann líonraí áirithe ceann (m.sh. \"anonymous@university.edu\").",
   "wifi.desc.systemca": "Ná glac leis an bhfreastalaí ach le teastas ó údarás a bhfuil muinín ag an gcóras as. Ná múch é ach má úsáideann an líonra a CA féin agus má roghnaíonn tú a chomhad thíos.",
   "wifi.desc.ca": "Údarás teastas an líonra féin, má thug do roinn TF ceann duit.",
-  "wifi.desc.domain": "Ná glac ach le freastalaí a bhfuil a theastas don fhearann seo. Molta: gan é, d'fhéadfadh pointe rochtana bréige le haon teastas bailí do phasfhocal a fháil.",
+  "wifi.desc.domain": "Ná glac ach le freastalaí a bhfuil a theastas don fhearann seo. Riachtanach do PEAP agus TTLS: gan é, d'fhéadfadh pointe rochtana bréige le haon teastas bailí do phasfhocal a fháil.",
   "wifi.desc.hidden": "Ní fhógraíonn an líonra a ainm. Nuair atá sé seo ar siúl, cuardaíonn an ríomhaire é de réir ainm.",
   "wifi.secretSaved": "Sábháilte — clóscríobh chun é a athrú",
   "wifi.secretNone": "Gan socrú",
@@ -584,7 +586,5 @@
   "wifi.hiddenHint": "Clóscríobh ainm an líonra go díreach mar atá sé.",
   "wifi.ssid": "Ainm an líonra (SSID)",
   "wifi.systemCaShort": "Seiceáil an freastalaí le teastais an chórais",
-  "wifi.domainOptional": "Fearann an fhreastalaí (roghnach, molta)",
-  "wifi.noValidation": "Gan an freastalaí a sheiceáil, d'fhéadfadh pointe rochtana bréige do phasfhocal a fháil.",
   "msg.wifi_password_length": "Caithfidh idir 8 agus 63 carachtar a bheith sa phasfhocal"
 }

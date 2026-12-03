@@ -101,6 +101,8 @@
   "msg.network_not_found": "Network not found. Search again and retry.",
   "msg.wep_unsupported": "WEP isn't supported (it's insecure)",
   "msg.needs_password": "This network needs a password",
+  "msg.needs_server_check": "Enter the server domain, and use the system certificates or the network's CA certificate. Without checking the server, a fake access point could get your password.",
+  "msg.needs_server_check_saved": "This saved network doesn't check the server. Set its domain and certificate in the editor first.",
   "msg.bad_password": "Wrong password",
   "msg.timeout": "The network didn't answer (timed out)",
   "msg.wifi_unavailable": "Wi-Fi is off or unavailable",
@@ -570,7 +572,7 @@
   "wifi.desc.anonymous": "Sent in the clear before the encrypted part, instead of the username. Some networks ask for one (e.g. \"anonymous@university.edu\").",
   "wifi.desc.systemca": "Accept the server only with a certificate from an authority the system trusts. Turn it off only if the network uses its own CA and you choose its file below.",
   "wifi.desc.ca": "The network's own certificate authority, if your IT department gave you one.",
-  "wifi.desc.domain": "Accept only a server whose certificate is for this domain. Recommended: without it, a fake access point with any valid certificate could get your password.",
+  "wifi.desc.domain": "Accept only a server whose certificate is for this domain. Required for PEAP and TTLS: without it, a fake access point with any valid certificate could get your password.",
   "wifi.desc.hidden": "The network doesn't announce its name. With this on, the computer looks for it by name.",
   "wifi.secretSaved": "Saved — type to change",
   "wifi.secretNone": "Not set",
@@ -581,7 +583,5 @@
   "wifi.hiddenHint": "Type the network name exactly as it is.",
   "wifi.ssid": "Network name (SSID)",
   "wifi.systemCaShort": "Check the server with system certificates",
-  "wifi.domainOptional": "Server domain (optional, recommended)",
-  "wifi.noValidation": "Without checking the server, a fake access point could get your password.",
   "msg.wifi_password_length": "The password must have 8 to 63 characters"
 }

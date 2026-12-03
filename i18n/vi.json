@@ -101,6 +101,8 @@
   "msg.network_not_found": "Không tìm thấy mạng. Hãy tìm lại và thử lại.",
   "msg.wep_unsupported": "Không hỗ trợ WEP (không an toàn)",
   "msg.needs_password": "Mạng này cần mật khẩu",
+  "msg.needs_server_check": "Nhập tên miền máy chủ, và dùng chứng chỉ hệ thống hoặc chứng chỉ CA của mạng. Nếu không kiểm tra máy chủ, một điểm truy cập giả có thể lấy mật khẩu của bạn.",
+  "msg.needs_server_check_saved": "Mạng đã lưu này không kiểm tra máy chủ. Hãy đặt tên miền và chứng chỉ của nó trong trình chỉnh sửa trước.",
   "msg.bad_password": "Sai mật khẩu",
   "msg.timeout": "Mạng không phản hồi (hết thời gian)",
   "msg.wifi_unavailable": "Wi-Fi đang tắt hoặc không khả dụng",
@@ -569,7 +571,7 @@
   "wifi.desc.anonymous": "Gửi dạng văn bản thường trước phần mã hóa, thay cho tên người dùng. Một số mạng yêu cầu (vd. \"anonymous@university.edu\").",
   "wifi.desc.systemca": "Chỉ chấp nhận máy chủ có chứng chỉ từ tổ chức mà hệ thống tin cậy. Chỉ tắt nếu mạng dùng CA riêng và bạn chọn tệp của nó bên dưới.",
   "wifi.desc.ca": "Tổ chức chứng chỉ riêng của mạng, nếu bộ phận IT đã cung cấp cho bạn.",
-  "wifi.desc.domain": "Chỉ chấp nhận máy chủ có chứng chỉ cho tên miền này. Khuyến nghị: nếu không, một điểm truy cập giả với bất kỳ chứng chỉ hợp lệ nào cũng có thể lấy mật khẩu của bạn.",
+  "wifi.desc.domain": "Chỉ chấp nhận máy chủ có chứng chỉ cho tên miền này. Bắt buộc với PEAP và TTLS: nếu không, một điểm truy cập giả với bất kỳ chứng chỉ hợp lệ nào cũng có thể lấy mật khẩu của bạn.",
   "wifi.desc.hidden": "Mạng không phát tên. Khi bật, máy tính sẽ tìm mạng theo tên.",
   "wifi.secretSaved": "Đã lưu — gõ để thay đổi",
   "wifi.secretNone": "Chưa đặt",
@@ -580,7 +582,5 @@
   "wifi.hiddenHint": "Nhập tên mạng chính xác như nó vốn có.",
   "wifi.ssid": "Tên mạng (SSID)",
   "wifi.systemCaShort": "Kiểm tra máy chủ bằng chứng chỉ hệ thống",
-  "wifi.domainOptional": "Tên miền máy chủ (tùy chọn, khuyến nghị)",
-  "wifi.noValidation": "Nếu không kiểm tra máy chủ, một điểm truy cập giả có thể lấy mật khẩu của bạn.",
   "msg.wifi_password_length": "Mật khẩu phải có từ 8 đến 63 ký tự"
 }

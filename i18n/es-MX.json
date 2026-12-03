@@ -101,6 +101,8 @@
   "msg.network_not_found": "Red no encontrada. Busca de nuevo y vuelve a intentar.",
   "msg.wep_unsupported": "WEP no es compatible (es inseguro)",
   "msg.needs_password": "Esta red requiere contraseña",
+  "msg.needs_server_check": "Escribe el dominio del servidor y usa los certificados del sistema o el certificado de la CA de la red. Sin verificar el servidor, un punto de acceso falso podría obtener tu contraseña.",
+  "msg.needs_server_check_saved": "Esta red guardada no verifica el servidor. Primero configura su dominio y certificado en el editor.",
   "msg.bad_password": "Contraseña incorrecta",
   "msg.timeout": "La red no respondió (tiempo agotado)",
   "msg.wifi_unavailable": "Wi-Fi apagado o no disponible",
@@ -571,7 +573,7 @@
   "wifi.desc.anonymous": "Se envía sin cifrar antes de la parte cifrada, en lugar del usuario. Algunas redes piden una (p. ej. \"anonymous@university.edu\").",
   "wifi.desc.systemca": "Aceptar el servidor solo con un certificado de una autoridad en la que confía el sistema. Desactívalo solo si la red usa su propia CA y eliges su archivo abajo.",
   "wifi.desc.ca": "La autoridad certificadora propia de la red, si tu departamento de TI te dio una.",
-  "wifi.desc.domain": "Aceptar solo un servidor cuyo certificado sea de este dominio. Recomendado: sin esto, un punto de acceso falso con cualquier certificado válido podría obtener tu contraseña.",
+  "wifi.desc.domain": "Aceptar solo un servidor cuyo certificado sea de este dominio. Obligatorio para PEAP y TTLS: sin esto, un punto de acceso falso con cualquier certificado válido podría obtener tu contraseña.",
   "wifi.desc.hidden": "La red no anuncia su nombre. Con esto activado, la computadora la busca por nombre.",
   "wifi.secretSaved": "Guardada — escribe para cambiarla",
   "wifi.secretNone": "No definida",
@@ -582,7 +584,5 @@
   "wifi.hiddenHint": "Escribe el nombre de la red exactamente como es.",
   "wifi.ssid": "Nombre de la red (SSID)",
   "wifi.systemCaShort": "Verificar el servidor con certificados del sistema",
-  "wifi.domainOptional": "Dominio del servidor (opcional, recomendado)",
-  "wifi.noValidation": "Sin verificar el servidor, un punto de acceso falso podría obtener tu contraseña.",
   "msg.wifi_password_length": "La contraseña debe tener de 8 a 63 caracteres"
 }

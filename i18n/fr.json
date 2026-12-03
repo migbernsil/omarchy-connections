@@ -101,6 +101,8 @@
   "msg.network_not_found": "Réseau introuvable. Relancez la recherche et réessayez.",
   "msg.wep_unsupported": "WEP n'est pas pris en charge (non sécurisé)",
   "msg.needs_password": "Ce réseau nécessite un mot de passe",
+  "msg.needs_server_check": "Saisissez le domaine du serveur, et utilisez les certificats du système ou le certificat de la CA du réseau. Sans vérification du serveur, un faux point d'accès pourrait obtenir votre mot de passe.",
+  "msg.needs_server_check_saved": "Ce réseau enregistré ne vérifie pas le serveur. Définissez d'abord son domaine et son certificat dans l'éditeur.",
   "msg.bad_password": "Mot de passe incorrect",
   "msg.timeout": "Le réseau n'a pas répondu (délai dépassé)",
   "msg.wifi_unavailable": "Wi-Fi désactivé ou indisponible",
@@ -571,7 +573,7 @@
   "wifi.desc.anonymous": "Envoyée en clair avant la partie chiffrée, à la place du nom d'utilisateur. Certains réseaux en demandent une (ex. « anonymous@university.edu »).",
   "wifi.desc.systemca": "N'accepter le serveur qu'avec un certificat d'une autorité approuvée par le système. Désactivez seulement si le réseau utilise sa propre CA et que vous choisissez son fichier ci-dessous.",
   "wifi.desc.ca": "L'autorité de certification propre au réseau, si votre service informatique vous en a fourni une.",
-  "wifi.desc.domain": "N'accepter qu'un serveur dont le certificat est pour ce domaine. Recommandé : sans cela, un faux point d'accès avec n'importe quel certificat valide pourrait obtenir votre mot de passe.",
+  "wifi.desc.domain": "N'accepter qu'un serveur dont le certificat est pour ce domaine. Obligatoire pour PEAP et TTLS : sans cela, un faux point d'accès avec n'importe quel certificat valide pourrait obtenir votre mot de passe.",
   "wifi.desc.hidden": "Le réseau n'annonce pas son nom. Avec cette option, l'ordinateur le cherche par son nom.",
   "wifi.secretSaved": "Enregistré — saisissez pour modifier",
   "wifi.secretNone": "Non défini",
@@ -582,7 +584,5 @@
   "wifi.hiddenHint": "Saisissez le nom du réseau exactement tel qu'il est.",
   "wifi.ssid": "Nom du réseau (SSID)",
   "wifi.systemCaShort": "Vérifier le serveur avec les certificats du système",
-  "wifi.domainOptional": "Domaine du serveur (facultatif, recommandé)",
-  "wifi.noValidation": "Sans vérification du serveur, un faux point d'accès pourrait obtenir votre mot de passe.",
   "msg.wifi_password_length": "Le mot de passe doit comporter de 8 à 63 caractères"
 }

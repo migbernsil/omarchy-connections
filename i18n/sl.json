@@ -101,6 +101,8 @@
   "msg.network_not_found": "Omrežja ni mogoče najti. Znova išči in poskusi znova.",
   "msg.wep_unsupported": "WEP ni podprt (ni varen)",
   "msg.needs_password": "To omrežje zahteva geslo",
+  "msg.needs_server_check": "Vnesi domeno strežnika in uporabi sistemska potrdila ali potrdilo CA omrežja. Brez preverjanja strežnika bi lahko lažna dostopna točka pridobila tvoje geslo.",
+  "msg.needs_server_check_saved": "To shranjeno omrežje ne preverja strežnika. Najprej v urejevalniku nastavi njegovo domeno in potrdilo.",
   "msg.bad_password": "Napačno geslo",
   "msg.timeout": "Omrežje se ni odzvalo (časovna omejitev)",
   "msg.wifi_unavailable": "Wi-Fi je izklopljen ali ni na voljo",
@@ -572,7 +574,7 @@
   "wifi.desc.anonymous": "Pošlje se nešifrirano pred šifriranim delom, namesto uporabniškega imena. Nekatera omrežja jo zahtevajo (npr. \"anonymous@university.edu\").",
   "wifi.desc.systemca": "Sprejmi strežnik le s potrdilom overitelja, ki mu sistem zaupa. Izklopi le, če omrežje uporablja lasten CA in spodaj izbereš njegovo datoteko.",
   "wifi.desc.ca": "Lastni overitelj potrdil omrežja, če ti ga je dal oddelek IT.",
-  "wifi.desc.domain": "Sprejmi le strežnik, katerega potrdilo je za to domeno. Priporočeno: brez tega bi lahko lažna dostopna točka s katerim koli veljavnim potrdilom pridobila tvoje geslo.",
+  "wifi.desc.domain": "Sprejmi le strežnik, katerega potrdilo je za to domeno. Obvezno za PEAP in TTLS: brez tega bi lahko lažna dostopna točka s katerim koli veljavnim potrdilom pridobila tvoje geslo.",
   "wifi.desc.hidden": "Omrežje ne oddaja svojega imena. Ko je to vklopljeno, ga računalnik išče po imenu.",
   "wifi.secretSaved": "Shranjeno — tipkaj za spremembo",
   "wifi.secretNone": "Ni nastavljeno",
@@ -583,7 +585,5 @@
   "wifi.hiddenHint": "Vnesi ime omrežja natanko tako, kot je.",
   "wifi.ssid": "Ime omrežja (SSID)",
   "wifi.systemCaShort": "Preveri strežnik s sistemskimi potrdili",
-  "wifi.domainOptional": "Domena strežnika (neobvezno, priporočeno)",
-  "wifi.noValidation": "Brez preverjanja strežnika bi lahko lažna dostopna točka pridobila tvoje geslo.",
   "msg.wifi_password_length": "Geslo mora imeti od 8 do 63 znakov"
 }

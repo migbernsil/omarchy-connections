@@ -101,6 +101,8 @@
   "msg.network_not_found": "Verkkoa ei löytynyt. Etsi uudelleen ja yritä taas.",
   "msg.wep_unsupported": "WEP ei ole tuettu (se on turvaton)",
   "msg.needs_password": "Tämä verkko vaatii salasanan",
+  "msg.needs_server_check": "Anna palvelimen verkkotunnus ja käytä järjestelmän varmenteita tai verkon CA-varmennetta. Ilman palvelimen tarkistusta väärennetty tukiasema voisi saada salasanasi.",
+  "msg.needs_server_check_saved": "Tämä tallennettu verkko ei tarkista palvelinta. Aseta ensin sen verkkotunnus ja varmenne muokkaimessa.",
   "msg.bad_password": "Väärä salasana",
   "msg.timeout": "Verkko ei vastannut (aikakatkaisu)",
   "msg.wifi_unavailable": "Wi-Fi on pois päältä tai ei käytettävissä",
@@ -570,7 +572,7 @@
   "wifi.desc.anonymous": "Lähetetään salaamattomana ennen salattua osaa käyttäjätunnuksen sijaan. Jotkin verkot vaativat sellaisen (esim. ”anonymous@university.edu”).",
   "wifi.desc.systemca": "Hyväksy palvelin vain, jos sen varmenne on järjestelmän luottamalta varmentajalta. Poista käytöstä vain, jos verkko käyttää omaa CA:ta ja valitset sen tiedoston alta.",
   "wifi.desc.ca": "Verkon oma varmentaja, jos IT-osastosi antoi sellaisen.",
-  "wifi.desc.domain": "Hyväksy vain palvelin, jonka varmenne on tälle verkkotunnukselle. Suositeltu: ilman sitä väärennetty tukiasema millä tahansa kelvollisella varmenteella voisi saada salasanasi.",
+  "wifi.desc.domain": "Hyväksy vain palvelin, jonka varmenne on tälle verkkotunnukselle. Pakollinen PEAP:lle ja TTLS:lle: ilman sitä väärennetty tukiasema millä tahansa kelvollisella varmenteella voisi saada salasanasi.",
   "wifi.desc.hidden": "Verkko ei ilmoita nimeään. Kun tämä on päällä, tietokone etsii sitä nimellä.",
   "wifi.secretSaved": "Tallennettu — muuta kirjoittamalla",
   "wifi.secretNone": "Ei asetettu",
@@ -581,7 +583,5 @@
   "wifi.hiddenHint": "Kirjoita verkon nimi täsmälleen oikein.",
   "wifi.ssid": "Verkon nimi (SSID)",
   "wifi.systemCaShort": "Tarkista palvelin järjestelmän varmenteilla",
-  "wifi.domainOptional": "Palvelimen verkkotunnus (valinnainen, suositeltu)",
-  "wifi.noValidation": "Ilman palvelimen tarkistusta väärennetty tukiasema voisi saada salasanasi.",
   "msg.wifi_password_length": "Salasanassa on oltava 8–63 merkkiä"
 }

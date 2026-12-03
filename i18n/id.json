@@ -101,6 +101,8 @@
   "msg.network_not_found": "Jaringan tidak ditemukan. Cari lagi dan coba ulang.",
   "msg.wep_unsupported": "WEP tidak didukung (tidak aman)",
   "msg.needs_password": "Jaringan ini memerlukan kata sandi",
+  "msg.needs_server_check": "Masukkan domain server, dan gunakan sertifikat sistem atau sertifikat CA jaringan. Tanpa memeriksa server, titik akses palsu bisa mendapatkan kata sandi Anda.",
+  "msg.needs_server_check_saved": "Jaringan tersimpan ini tidak memeriksa server. Atur dulu domain dan sertifikatnya di editor.",
   "msg.bad_password": "Kata sandi salah",
   "msg.timeout": "Jaringan tidak merespons (waktu habis)",
   "msg.wifi_unavailable": "Wi-Fi mati atau tidak tersedia",
@@ -569,7 +571,7 @@
   "wifi.desc.anonymous": "Dikirim tanpa enkripsi sebelum bagian terenkripsi, menggantikan nama pengguna. Beberapa jaringan memintanya (mis. \"anonymous@university.edu\").",
   "wifi.desc.systemca": "Terima server hanya dengan sertifikat dari otoritas yang dipercaya sistem. Matikan hanya jika jaringan memakai CA sendiri dan Anda memilih berkasnya di bawah.",
   "wifi.desc.ca": "Otoritas sertifikat milik jaringan, jika departemen TI Anda memberikannya.",
-  "wifi.desc.domain": "Terima hanya server yang sertifikatnya untuk domain ini. Disarankan: tanpanya, titik akses palsu dengan sertifikat valid apa pun bisa mendapatkan kata sandi Anda.",
+  "wifi.desc.domain": "Terima hanya server yang sertifikatnya untuk domain ini. Wajib untuk PEAP dan TTLS: tanpanya, titik akses palsu dengan sertifikat valid apa pun bisa mendapatkan kata sandi Anda.",
   "wifi.desc.hidden": "Jaringan tidak menyiarkan namanya. Jika ini nyala, komputer mencarinya berdasarkan nama.",
   "wifi.secretSaved": "Tersimpan — ketik untuk mengubah",
   "wifi.secretNone": "Belum diatur",
@@ -580,7 +582,5 @@
   "wifi.hiddenHint": "Ketik nama jaringan persis seperti aslinya.",
   "wifi.ssid": "Nama jaringan (SSID)",
   "wifi.systemCaShort": "Periksa server dengan sertifikat sistem",
-  "wifi.domainOptional": "Domain server (opsional, disarankan)",
-  "wifi.noValidation": "Tanpa memeriksa server, titik akses palsu bisa mendapatkan kata sandi Anda.",
   "msg.wifi_password_length": "Kata sandi harus terdiri dari 8 hingga 63 karakter"
 }

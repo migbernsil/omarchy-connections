@@ -101,6 +101,8 @@
   "msg.network_not_found": "Fant ikke nettverket. Søk igjen og prøv på nytt.",
   "msg.wep_unsupported": "WEP støttes ikke (det er usikkert)",
   "msg.needs_password": "Dette nettverket krever et passord",
+  "msg.needs_server_check": "Skriv inn serverdomenet, og bruk systemets sertifikater eller nettverkets CA-sertifikat. Uten å sjekke serveren kan et falskt tilgangspunkt få tak i passordet ditt.",
+  "msg.needs_server_check_saved": "Dette lagrede nettverket sjekker ikke serveren. Angi først domenet og sertifikatet i redigeringsprogrammet.",
   "msg.bad_password": "Feil passord",
   "msg.timeout": "Nettverket svarte ikke (tidsavbrudd)",
   "msg.wifi_unavailable": "Wi-Fi er av eller utilgjengelig",
@@ -570,7 +572,7 @@
   "wifi.desc.anonymous": "Sendes ukryptert før den krypterte delen, i stedet for brukernavnet. Noen nettverk krever en (f.eks. \"anonymous@university.edu\").",
   "wifi.desc.systemca": "Godta bare serveren med et sertifikat fra en utsteder systemet stoler på. Slå det bare av hvis nettverket bruker sin egen CA og du velger filen til den nedenfor.",
   "wifi.desc.ca": "Nettverkets egen sertifikatutsteder, hvis IT-avdelingen din har gitt deg en.",
-  "wifi.desc.domain": "Godta bare en server med sertifikat for dette domenet. Anbefalt: uten det kan et falskt tilgangspunkt med et hvilket som helst gyldig sertifikat få tak i passordet ditt.",
+  "wifi.desc.domain": "Godta bare en server med sertifikat for dette domenet. Påkrevd for PEAP og TTLS: uten det kan et falskt tilgangspunkt med et hvilket som helst gyldig sertifikat få tak i passordet ditt.",
   "wifi.desc.hidden": "Nettverket kringkaster ikke navnet sitt. Med dette på leter datamaskinen etter det ved navn.",
   "wifi.secretSaved": "Lagret — skriv for å endre",
   "wifi.secretNone": "Ikke angitt",
@@ -581,7 +583,5 @@
   "wifi.hiddenHint": "Skriv nettverksnavnet nøyaktig slik det er.",
   "wifi.ssid": "Nettverksnavn (SSID)",
   "wifi.systemCaShort": "Sjekk serveren med systemets sertifikater",
-  "wifi.domainOptional": "Serverdomene (valgfritt, anbefalt)",
-  "wifi.noValidation": "Uten å sjekke serveren kan et falskt tilgangspunkt få tak i passordet ditt.",
   "msg.wifi_password_length": "Passordet må ha 8 til 63 tegn"
 }

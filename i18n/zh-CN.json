@@ -101,6 +101,8 @@
   "msg.network_not_found": "未找到网络。请重新搜索后再试。",
   "msg.wep_unsupported": "不支持 WEP（不安全）",
   "msg.needs_password": "此网络需要密码",
+  "msg.needs_server_check": "请输入服务器域名，并使用系统证书或网络的 CA 证书。如果不验证服务器，伪造的接入点可能会获取你的密码。",
+  "msg.needs_server_check_saved": "这个已保存的网络不验证服务器。请先在编辑器中设置它的域名和证书。",
   "msg.bad_password": "密码错误",
   "msg.timeout": "网络没有响应（超时）",
   "msg.wifi_unavailable": "Wi-Fi 已关闭或不可用",
@@ -569,7 +571,7 @@
   "wifi.desc.anonymous": "在加密部分之前以明文发送，代替用户名。有些网络会要求填写（例如 \"anonymous@university.edu\"）。",
   "wifi.desc.systemca": "只接受持有系统信任机构证书的服务器。仅当网络使用自己的 CA 且你在下方选择了其文件时才关闭。",
   "wifi.desc.ca": "网络自己的证书颁发机构（如果 IT 部门提供了的话）。",
-  "wifi.desc.domain": "只接受证书属于此域名的服务器。推荐：没有它，持有任意有效证书的伪造接入点可能会获取你的密码。",
+  "wifi.desc.domain": "只接受证书属于此域名的服务器。PEAP 和 TTLS 必填：没有它，持有任意有效证书的伪造接入点可能会获取你的密码。",
   "wifi.desc.hidden": "该网络不广播名称。开启后，计算机会按名称查找它。",
   "wifi.secretSaved": "已保存 — 输入以更改",
   "wifi.secretNone": "未设置",
@@ -580,7 +582,5 @@
   "wifi.hiddenHint": "请准确输入网络名称。",
   "wifi.ssid": "网络名称 (SSID)",
   "wifi.systemCaShort": "用系统证书验证服务器",
-  "wifi.domainOptional": "服务器域名（可选，推荐）",
-  "wifi.noValidation": "如果不验证服务器，伪造的接入点可能会获取你的密码。",
   "msg.wifi_password_length": "密码必须为 8 到 63 个字符"
 }

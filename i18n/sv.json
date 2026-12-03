@@ -101,6 +101,8 @@
   "msg.network_not_found": "Nätverket hittades inte. Sök igen och försök på nytt.",
   "msg.wep_unsupported": "WEP stöds inte (det är osäkert)",
   "msg.needs_password": "Det här nätverket kräver ett lösenord",
+  "msg.needs_server_check": "Ange serverdomänen och använd systemets certifikat eller nätverkets CA-certifikat. Utan kontroll av servern kan en falsk åtkomstpunkt komma åt ditt lösenord.",
+  "msg.needs_server_check_saved": "Det här sparade nätverket kontrollerar inte servern. Ange först dess domän och certifikat i redigeraren.",
   "msg.bad_password": "Fel lösenord",
   "msg.timeout": "Nätverket svarade inte (tidsgräns överskreds)",
   "msg.wifi_unavailable": "Wi-Fi är avstängt eller inte tillgängligt",
@@ -570,7 +572,7 @@
   "wifi.desc.anonymous": "Skickas okrypterat före den krypterade delen, i stället för användarnamnet. Vissa nätverk kräver en (t.ex. \"anonymous@university.edu\").",
   "wifi.desc.systemca": "Acceptera bara servern med ett certifikat från en utfärdare som systemet litar på. Stäng bara av det om nätverket använder en egen CA och du väljer dess fil nedan.",
   "wifi.desc.ca": "Nätverkets egen certifikatutfärdare, om din IT-avdelning har gett dig en.",
-  "wifi.desc.domain": "Acceptera bara en server vars certifikat gäller den här domänen. Rekommenderas: utan det kan en falsk åtkomstpunkt med vilket giltigt certifikat som helst komma åt ditt lösenord.",
+  "wifi.desc.domain": "Acceptera bara en server vars certifikat gäller den här domänen. Krävs för PEAP och TTLS: utan det kan en falsk åtkomstpunkt med vilket giltigt certifikat som helst komma åt ditt lösenord.",
   "wifi.desc.hidden": "Nätverket sänder inte ut sitt namn. När detta är på letar datorn efter det med namn.",
   "wifi.secretSaved": "Sparat — skriv för att ändra",
   "wifi.secretNone": "Inte angivet",
@@ -581,7 +583,5 @@
   "wifi.hiddenHint": "Skriv nätverksnamnet exakt som det är.",
   "wifi.ssid": "Nätverksnamn (SSID)",
   "wifi.systemCaShort": "Kontrollera servern med systemets certifikat",
-  "wifi.domainOptional": "Serverdomän (valfritt, rekommenderas)",
-  "wifi.noValidation": "Utan kontroll av servern kan en falsk åtkomstpunkt komma åt ditt lösenord.",
   "msg.wifi_password_length": "Lösenordet måste ha 8 till 63 tecken"
 }

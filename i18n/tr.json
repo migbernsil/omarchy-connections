@@ -101,6 +101,8 @@
   "msg.network_not_found": "Ağ bulunamadı. Yeniden ara ve tekrar dene.",
   "msg.wep_unsupported": "WEP desteklenmiyor (güvensiz)",
   "msg.needs_password": "Bu ağ parola gerektiriyor",
+  "msg.needs_server_check": "Sunucu alan adını gir ve sistem sertifikalarını ya da ağın CA sertifikasını kullan. Sunucu doğrulanmadan, sahte bir erişim noktası parolanı ele geçirebilir.",
+  "msg.needs_server_check_saved": "Bu kayıtlı ağ sunucuyu doğrulamıyor. Önce düzenleyicide alan adını ve sertifikasını ayarla.",
   "msg.bad_password": "Yanlış parola",
   "msg.timeout": "Ağ yanıt vermedi (zaman aşımı)",
   "msg.wifi_unavailable": "Wi-Fi kapalı veya kullanılamıyor",
@@ -570,7 +572,7 @@
   "wifi.desc.anonymous": "Şifreli bölümden önce, kullanıcı adı yerine açık metin olarak gönderilir. Bazı ağlar bunu ister (örn. \"anonymous@university.edu\").",
   "wifi.desc.systemca": "Sunucuyu yalnızca sistemin güvendiği bir otoriteden sertifikayla kabul et. Yalnızca ağ kendi CA'sını kullanıyorsa ve dosyasını aşağıda seçersen kapat.",
   "wifi.desc.ca": "Ağın kendi sertifika otoritesi, BT bölümün sana verdiyse.",
-  "wifi.desc.domain": "Yalnızca sertifikası bu alan adı için olan sunucuyu kabul et. Önerilir: bu olmadan, herhangi bir geçerli sertifikaya sahip sahte bir erişim noktası parolanı ele geçirebilir.",
+  "wifi.desc.domain": "Yalnızca sertifikası bu alan adı için olan sunucuyu kabul et. PEAP ve TTLS için zorunlu: bu olmadan, herhangi bir geçerli sertifikaya sahip sahte bir erişim noktası parolanı ele geçirebilir.",
   "wifi.desc.hidden": "Ağ adını yayınlamıyor. Bu açıkken bilgisayar ağı adıyla arar.",
   "wifi.secretSaved": "Kaydedildi — değiştirmek için yaz",
   "wifi.secretNone": "Ayarlanmadı",
@@ -581,7 +583,5 @@
   "wifi.hiddenHint": "Ağ adını tam olarak olduğu gibi yaz.",
   "wifi.ssid": "Ağ adı (SSID)",
   "wifi.systemCaShort": "Sunucuyu sistem sertifikalarıyla doğrula",
-  "wifi.domainOptional": "Sunucu alan adı (isteğe bağlı, önerilir)",
-  "wifi.noValidation": "Sunucu doğrulanmadan, sahte bir erişim noktası parolanı ele geçirebilir.",
   "msg.wifi_password_length": "Parola 8 ile 63 karakter arasında olmalı"
 }

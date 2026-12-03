@@ -101,6 +101,8 @@
   "msg.network_not_found": "Net fannst ekki. Leitaðu aftur og reyndu síðan aftur.",
   "msg.wep_unsupported": "WEP er ekki stutt (það er óöruggt)",
   "msg.needs_password": "Þetta net þarf lykilorð",
+  "msg.needs_server_check": "Sláðu inn lén þjónsins og notaðu skilríki kerfisins eða CA-skilríki netsins. Án þess að staðfesta þjóninn gæti falskur aðgangsstaður náð lykilorðinu þínu.",
+  "msg.needs_server_check_saved": "Þetta vistaða net staðfestir ekki þjóninn. Stilltu fyrst lén þess og skilríki í ritlinum.",
   "msg.bad_password": "Rangt lykilorð",
   "msg.timeout": "Netið svaraði ekki (tímamörk)",
   "msg.wifi_unavailable": "Slökkt er á Wi-Fi eða það er ekki tiltækt",
@@ -570,7 +572,7 @@
   "wifi.desc.anonymous": "Sent ódulkóðað á undan dulkóðaða hlutanum, í stað notandanafnsins. Sum net biðja um það (t.d. „anonymous@university.edu“).",
   "wifi.desc.systemca": "Samþykkja þjóninn aðeins með skilríki frá vottunaraðila sem kerfið treystir. Slökktu aðeins á þessu ef netið notar eigin CA og þú velur skrá þess hér fyrir neðan.",
   "wifi.desc.ca": "Eigin vottunaraðili netsins, ef tölvudeildin þín lét þig fá hann.",
-  "wifi.desc.domain": "Samþykkja aðeins þjón sem hefur skilríki fyrir þetta lén. Mælt með: án þess gæti falskur aðgangsstaður með hvaða gildu skilríki sem er náð lykilorðinu þínu.",
+  "wifi.desc.domain": "Samþykkja aðeins þjón sem hefur skilríki fyrir þetta lén. Áskilið fyrir PEAP og TTLS: án þess gæti falskur aðgangsstaður með hvaða gildu skilríki sem er náð lykilorðinu þínu.",
   "wifi.desc.hidden": "Netið auglýsir ekki heiti sitt. Þegar kveikt er á þessu leitar tölvan að því eftir heiti.",
   "wifi.secretSaved": "Vistað — skrifaðu til að breyta",
   "wifi.secretNone": "Ekki stillt",
@@ -581,7 +583,5 @@
   "wifi.hiddenHint": "Sláðu inn heiti netsins nákvæmlega eins og það er.",
   "wifi.ssid": "Heiti nets (SSID)",
   "wifi.systemCaShort": "Staðfesta þjóninn með skilríkjum kerfisins",
-  "wifi.domainOptional": "Lén þjóns (valfrjálst, mælt með)",
-  "wifi.noValidation": "Án þess að staðfesta þjóninn gæti falskur aðgangsstaður náð lykilorðinu þínu.",
   "msg.wifi_password_length": "Lykilorðið verður að vera 8 til 63 stafir"
 }
