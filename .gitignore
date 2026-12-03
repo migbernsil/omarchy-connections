@@ -1,0 +1,15 @@
+# Python
+__pycache__/
+*.pyc
+
+# Editors and tools
+.ruff_cache/
+*.swp
+*~
+
+# Temporary and backup files
+*.tmp
+*.tmp.*
+*.bak
+*.bak.*
+*.bak-*

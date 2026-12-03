@@ -1,0 +1,16 @@
+{
+  "schemaVersion": 1,
+  "id": "miguel.connections",
+  "name": "Connections",
+  "version": "0.1.0",
+  "author": "Miguel B. Silva",
+  "description": "View and edit network connections (Wired, Wi-Fi, VPN) and Bluetooth devices",
+  "kinds": [
+    "panel"
+  ],
+  "entryPoints": {
+    "panel": "Panel.qml"
+  },
+  "license": "MIT",
+  "homepage": "https://github.com/migbernsil/omarchy-connections"
+}
