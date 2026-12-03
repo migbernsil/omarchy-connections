@@ -577,6 +577,8 @@ backup() {
 # all traffic through the tunnel (its own routing rules). Seen here.
 reapply_if_active() {
   nmcli -t -f UUID connection show --active | grep -qx "$1" || return 0
+  # Enterprise Wi-Fi that doesn't check the server: never re-authenticated from here.
+  wifi_activation_ok "$1" || return 3
   # "vpn"-type VPNs (OpenVPN...) have no reapply of their own: "device reapply"
   # would go to the physical device the tunnel goes through. Reconnect.
   [[ $(nmcli -g connection.type connection show "$1" 2>/dev/null) == vpn ]] && { vpn_reconnect "$1"; return; }
@@ -656,6 +658,7 @@ conn_set() {
   case $? in
   0) jq -cn --arg b "$file" '{ok:true, code:(if $b == "" then "saved_nobackup" else "saved" end), arg:"", backup:$b}' ;;
   2) jq -cn --arg b "$file" '{ok:true, code:"saved_vpn_reconnect", arg:"", backup:$b, reconnect:true}' ;;
+  3) fail needs_server_check_saved ;;
   *) fail saved_not_reactivated "$file" ;;
   esac
 }
@@ -757,7 +760,7 @@ conn_restore() {
     wg_dns_sync "$uuid"
     # Restoring may change "all traffic through the tunnel": reconnect (see reapply_if_active).
     prune_backups "$uuid"
-    reapply_if_active "$uuid" reconnect || fail restored_not_reactivated
+    reapply_if_active "$uuid" reconnect || fail restored_not_reactivated   # (WireGuard: never 3)
     ok restored
     exit 0
   fi
@@ -766,6 +769,7 @@ conn_restore() {
   case $? in
   0) ok restored ;;
   2) jq -cn '{ok:true, code:"restored_vpn_reconnect", arg:"", reconnect:true}' ;;
+  3) fail needs_server_check_saved ;;
   *) fail restored_not_reactivated ;;
   esac
 }
@@ -796,9 +800,9 @@ wifi_connect() {
   # Saved enterprise profile: the new password (if any) is the 802.1X one.
   if [[ -n $uuid && $(nmcli -g 802-11-wireless-security.key-mgmt connection show "$uuid" 2>/dev/null) == wpa-eap ]]; then
     secret_key=802-1x.password
-    # A new password for a saved PEAP/TTLS profile that doesn't check the server:
-    # it is fixed in the editor first.
-    [[ -n $pw ]] && ! wifi_profile_checks_server "$uuid" && fail needs_server_check_saved
+    # A saved PEAP/TTLS profile that doesn't check the server (e.g. made by an older
+    # version or another tool) is fixed in the editor first, with or without a new password.
+    wifi_activation_ok "$uuid" || fail needs_server_check_saved
   fi
   if [[ -z $uuid ]]; then
     local km
@@ -999,6 +1003,14 @@ wifi_profile_checks_server() {
   dom=$(nm_get 802-1x.domain-suffix-match "$1")
   [[ -n $dom ]] || dom=$(nm_get 802-1x.domain-match "$1")
   wifi_server_checked "$(nm_get 802-1x.eap "$1")" "$dom" "$(nm_get 802-1x.system-ca-certs "$1")" "$(nm_get 802-1x.ca-cert "$1")"
+}
+
+# May the plugin activate this connection? Everything except enterprise Wi-Fi
+# (PEAP/TTLS) whose profile doesn't check the server.
+wifi_activation_ok() {
+  [[ $(nmcli -g connection.type connection show "$1" 2>/dev/null) == 802-11-wireless ]] || return 0
+  [[ $(nmcli -g 802-11-wireless-security.key-mgmt connection show "$1" 2>/dev/null) == wpa-eap ]] || return 0
+  wifi_profile_checks_server "$1"
 }
 
 wifi_valid() {
@@ -1648,6 +1660,7 @@ state) state ;;
 conn-show) conn_show "${1:-}" ;;
 conn-up)
   valid_uuid "${1:-}"; start=$(date +%s)
+  wifi_activation_ok "$1" || fail needs_server_check_saved
   out=$(nmcli connection up "$1" 2>&1) && { ok connected; exit 0; }
   stop_if_activating "$1"
   # VPN: the real reason comes from the OpenVPN log (code requested, TLS, certificate...).

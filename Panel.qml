@@ -1393,6 +1393,11 @@ Item {
           return
         }
       }
+      // Enterprise Wi-Fi that doesn't check the server: open its editor at the domain field.
+      if (!res.ok && res.code === "needs_server_check_saved") {
+        var w = (root.net.connections || []).filter(function(x) { return x.uuid === id })[0]
+        if (w) { root.pendingReveal = "wifi:domain"; root.openEditor(w) }
+      }
       report(res, okText)
     })
   }
@@ -1596,6 +1601,7 @@ Item {
     return s === k ? m : s
   }
 
+  property string pendingReveal: ""      // field to show once the editor has loaded
   function openEditor(conn) {
     root.editConn = conn
     root.original = ({})
@@ -1630,6 +1636,10 @@ Item {
       root.original = f
       root.live = res.live || ({})
       Qt.callLater(root.dataLoaded)
+      if (root.pendingReveal !== "") {
+        var rk = root.pendingReveal; root.pendingReveal = ""
+        Qt.callLater(function() { root.revealField(rk) })
+      }
       var iface = f["connection.interface-name"] || (root.editConn && root.editConn.device) || ""
       if (f["connection.type"] === "802-3-ethernet" && iface)
         run(["hw-info", iface], function(r) { if (r.ok) root.editHw = r })

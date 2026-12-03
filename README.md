@@ -162,7 +162,9 @@ o.window({ class = "^org.quickshell$", title = "^Connections$" }, { float = true
 - Enterprise Wi-Fi with a password (PEAP, TTLS): the password is only sent to a server
   whose certificate is for the domain you enter and is signed by an authority the system
   trusts or by the network's own CA certificate. Without that check, a fake access point
-  could get the password, so the panel doesn't allow it.
+  could get the password, so the panel doesn't allow it. This also applies to saved
+  profiles (including ones made by older versions or other tools): the panel won't
+  activate one that doesn't check the server, and opens its editor instead.
 - The private keys and preshared keys of WireGuard and OpenVPN never reach the panel.
 - Backups never include secrets.
 - No telemetry and no logs of your activity.
